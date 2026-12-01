@@ -10572,6 +10572,40 @@
           "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
       }
 
+      function normalizePdfBytesForPortals(rawBytes) {
+        const out = new Uint8Array(rawBytes);
+        if (
+          out.length > 8 &&
+          out[0] === 0x25 && out[1] === 0x50 && out[2] === 0x44 && out[3] === 0x46 &&
+          out[4] === 0x2D && out[5] === 0x31 &&
+          (out[6] === 0x35 || out[6] === 0x36 || out[6] === 0x37)
+        ) {
+          out[6] = 0x34;
+        }
+        return out;
+      }
+
+      function sanitizePortalFilename(name, fallback = "document", ext = "") {
+        let base = String(name || fallback)
+          .trim()
+          .replace(/[<>:"/\\|?*\u0000-\u001F]+/g, "_")
+          .replace(/\s+/g, "_")
+          .replace(/_+/g, "_")
+          .replace(/^[._-]+|[._-]+$/g, "");
+        if (!base) base = fallback;
+        if (ext) {
+          const cleanExt = ext.replace(/^\.+/, "").toLowerCase();
+          const reExt = new RegExp("\\." + cleanExt + "$", "i");
+          base = base.replace(reExt, "");
+          return `${base}.${cleanExt}`;
+        }
+        return base;
+      }
+
+      window.normalizePdfBytesForPortals = normalizePdfBytesForPortals;
+      window.sanitizePortalFilename = sanitizePortalFilename;
+
+
       // ================= SHARED HEADER & NAVIGATION STATE =================
       const batchAppShell = document.getElementById("batchAppShell");
       const ocrWorkspaceView = document.getElementById("ocrWorkspaceView");
@@ -11193,7 +11227,7 @@
       }
 
       function safeFileName(name) {
-        return name.replace(/[<>:"/\\|?*\u0000-\u001F]/g, "_");
+        return sanitizePortalFilename(name, "file");
       }
 
       function outputFileName(name, outputExt = "jpg") {
@@ -16330,12 +16364,20 @@
         }
       }
 
+      const ieSafeBase = window.sanitizePortalFilename ? window.sanitizePortalFilename(ieOriginalBaseName || 'edited-image', 'edited-image') : (ieOriginalBaseName || 'edited-image');
       outCanvas.toBlob((blob) => {
+        if (!blob) {
+          window.showAppToast('Failed to export image.', 'error');
+          return;
+        }
         const link = document.createElement('a');
         link.href = URL.createObjectURL(blob);
-        link.download = `${ieOriginalBaseName}_edited.png`;
+        link.download = `${ieSafeBase}_edited.png`;
+        document.body.appendChild(link);
         link.click();
-        window.showAppToast(`Saved as ${ieOriginalBaseName}_edited.png!`, 'success');
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+        window.showAppToast(`Saved as ${ieSafeBase}_edited.png!`, 'success');
       }, 'image/png');
     }
 
@@ -19605,10 +19647,11 @@
           els.pdfProgressBar.style.width = '95%';
           els.pdfProgressPercent.textContent = '95%';
 
-          const mergedBytes = await mergedPdf.save({
-            useObjectStreams: true,
+          const rawMergedBytes = await mergedPdf.save({
+            useObjectStreams: false,
             addDefaultPage: false,
           });
+          const mergedBytes = window.normalizePdfBytesForPortals ? window.normalizePdfBytesForPortals(rawMergedBytes) : rawMergedBytes;
           const blob = new Blob([mergedBytes], { type: 'application/pdf' });
 
           if (state.lastMergedPdfUrl) {
@@ -19743,7 +19786,8 @@
           els.imgToPdfProgressBar.style.width = '95%';
           els.imgToPdfProgressPercent.textContent = '95%';
 
-          const pdfBytes = await pdfDoc.save({ useObjectStreams: true });
+          const rawImgPdfBytes = await pdfDoc.save({ useObjectStreams: false, addDefaultPage: false });
+          const pdfBytes = window.normalizePdfBytesForPortals ? window.normalizePdfBytesForPortals(rawImgPdfBytes) : rawImgPdfBytes;
           const blob = new Blob([pdfBytes], { type: 'application/pdf' });
 
           if (state.lastImgToPdfUrl) {
@@ -20863,7 +20907,8 @@
         }
         newPdf.addPage(cp);
       });
-      return await newPdf.save();
+      const spRaw = await newPdf.save({ useObjectStreams: false, addDefaultPage: false });
+      return window.normalizePdfBytesForPortals ? window.normalizePdfBytesForPortals(spRaw) : spRaw;
     }
 
     async function sp_executeSplit() {
@@ -21781,11 +21826,13 @@ window.spResetTool = sp_resetTool;
           }
         });
 
-        const modifiedPdfBytes = await pdfDoc.save();
+        const pnRawBytes = await pdfDoc.save({ useObjectStreams: false, addDefaultPage: false });
+        const modifiedPdfBytes = window.normalizePdfBytesForPortals ? window.normalizePdfBytesForPortals(pnRawBytes) : pnRawBytes;
         const blob = new Blob([modifiedPdfBytes], { type: 'application/pdf' });
+        const safePnName = window.sanitizePortalFilename ? window.sanitizePortalFilename(originalFileName, 'numbered-document', 'pdf') : originalFileName;
         const link = document.createElement('a');
         link.href = URL.createObjectURL(blob);
-        link.download = originalFileName;
+        link.download = safePnName;
         link.click();
         URL.revokeObjectURL(link.href);
       } catch (err) {
