@@ -47205,5 +47205,214 @@ window.wmkOnTabActivated = () => {
   })();
   </script>
 
+
+<!-- ================= EXCEL-STYLE HOVER TOOLTIP (SCREENTIP) FOR ALL TOOLS ================= -->
+<style id="fmExcelHoverTooltipStyle">
+  #fmExcelHoverTip {
+    position: fixed;
+    z-index: 999999;
+    pointer-events: none;
+    max-width: 280px;
+    min-width: 150px;
+    padding: 8px 11px 9px;
+    border-radius: 4px;
+    border: 1px solid #767676;
+    background: linear-gradient(180deg, #FFFFFF 0%, #E8E8F0 100%);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+    color: #1F2937;
+    font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(3px);
+    transition: opacity 120ms ease, transform 120ms ease, visibility 120ms ease;
+    word-wrap: break-word;
+  }
+  #fmExcelHoverTip.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  #fmExcelHoverTip .fm-tip-title {
+    font-weight: 700;
+    font-size: 12px;
+    color: #111827;
+    margin-bottom: 4px;
+    display: block;
+  }
+  #fmExcelHoverTip .fm-tip-desc {
+    font-weight: 400;
+    font-size: 11.5px;
+    color: #374151;
+    padding-left: 6px;
+    display: block;
+  }
+  html[data-theme="dark"] #fmExcelHoverTip {
+    border-color: #64748B;
+    background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+  }
+  html[data-theme="dark"] #fmExcelHoverTip .fm-tip-title {
+    color: #F8FAFC;
+  }
+  html[data-theme="dark"] #fmExcelHoverTip .fm-tip-desc {
+    color: #CBD5E1;
+  }
+</style>
+<script id="fmExcelHoverTooltipScript">
+(function() {
+  const TOOL_TIPS = {
+    "all tools": "Browse and launch all PDF, Image, OCR, and Document tools in one place.",
+    "pdf tools": "Open the horizontal menu of all PDF editing, converting, and organizing tools.",
+    "img tools": "Open the horizontal menu of all Image editing, resizing, and photo tools.",
+    "img to pdf (500+)": "Convert up to 500+ images into individual PDFs or one combined PDF file.",
+    "pdf to img": "Convert PDF pages into high-quality PNG or JPG images.",
+    "img / pdf to text (ocr)": "Extract editable text from scanned PDFs and images using OCR.",
+    "black & white pdf": "Convert colored PDF pages into crisp black & white or grayscale.",
+    "edit pdf / img studio": "Edit text, add shapes, draw, highlight, and annotate PDFs or images.",
+    "sign pdf & img": "Draw or upload your signature and place it on any PDF or image.",
+    "crop pdf & img": "Crop and trim unwanted margins from PDF pages or images.",
+    "rotate pdf & img": "Rotate PDF pages or images to the correct orientation.",
+    "watermark pdf / img": "Add custom text or logo watermarks to protect your PDFs and images.",
+    "compress pdf": "Reduce PDF file size while keeping quality clear for portal uploads.",
+    "merge pdf / img": "Combine multiple PDFs and images into a single PDF document.",
+    "split pdf": "Split a PDF by custom page ranges, single pages, or file size (KB/MB).",
+    "organize pdf": "Reorder, duplicate, rotate, or delete pages in a PDF visually.",
+    "add page numbers": "Insert customizable page numbers onto PDF pages.",
+    "header & footer pdf": "Add headers, footers, dates, or labels across PDF pages.",
+    "index / toc maker": "Create a clickable Table of Contents (Index page) for your PDF.",
+    "protect pdf": "Lock your PDF with a password to restrict unauthorized access.",
+    "unlock pdf": "Remove password restrictions from PDF files you own.",
+    "pdf forms": "Fill out, edit, or create interactive PDF form fields.",
+    "resize image": "Resize images to exact pixel dimensions or target file sizes.",
+    "compress image": "Reduce image file size without losing noticeable sharpness.",
+    "convert image": "Convert images between JPG, PNG, and WEBP formats.",
+    "ai background remover": "Automatically remove image backgrounds with AI segmentation.",
+    "black & white image": "Convert photos into clean black & white or scanned document style.",
+    "photo collage studio": "Combine multiple photos into customizable collage grids and frames.",
+    "passport size photo": "Create print-ready passport size photos with custom backgrounds and sheets.",
+    "id card generator": "Design single or bulk ID cards with front/back layout and QR codes.",
+    "resume & cv builder": "Build professional, print-ready A4 resumes and CVs from templates."
+  };
+
+  function getOrCreateTip() {
+    let tip = document.getElementById("fmExcelHoverTip");
+    if (!tip) {
+      tip = document.createElement("div");
+      tip.id = "fmExcelHoverTip";
+      tip.setAttribute("role", "tooltip");
+      tip.innerHTML = '<span class="fm-tip-title"></span><span class="fm-tip-desc"></span>';
+      document.body.appendChild(tip);
+    }
+    return tip;
+  }
+
+  function resolveTipData(el) {
+    if (!el) return null;
+
+    // 1. All Tools Hub Cards
+    const hubCard = el.closest(".hub-tool-card");
+    if (hubCard) {
+      const h3 = hubCard.querySelector("h3");
+      const p = hubCard.querySelector("p");
+      const title = h3 ? h3.textContent.trim() : "";
+      const desc = p ? p.textContent.trim() : (TOOL_TIPS[title.toLowerCase()] || "");
+      if (title) return { target: hubCard, title, desc: desc || "Click to open this tool." };
+    }
+
+    // 2. Navigation Dropdown Items & Header Tool Tabs & Editor Tool Buttons
+    const btn = el.closest(".nav-dd-item, .tool-tab, .ed-tool-btn, .ed-btn, .tb-btn, .v-btn, .toolbar-btn, .icon-btn, .v-icon-btn");
+    if (btn) {
+      const rawText = (btn.getAttribute("data-tip-title") || btn.textContent || btn.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim();
+      const lower = rawText.toLowerCase();
+      let desc = btn.getAttribute("data-tip-desc") || TOOL_TIPS[lower] || "";
+      if (!desc) {
+        const storedTitle = btn.getAttribute("data-fm-orig-title") || btn.getAttribute("title") || btn.getAttribute("aria-label") || "";
+        if (storedTitle && storedTitle.toLowerCase() !== lower) {
+          desc = storedTitle;
+        }
+      }
+      if (!desc && rawText) {
+        desc = "Use the " + rawText + " option.";
+      }
+      if (rawText) {
+        if (btn.hasAttribute("title") && !btn.hasAttribute("data-fm-orig-title")) {
+          btn.setAttribute("data-fm-orig-title", btn.getAttribute("title"));
+          btn.removeAttribute("title");
+        }
+        return { target: btn, title: rawText, desc };
+      }
+    }
+
+    return null;
+  }
+
+  let activeTarget = null;
+  let showTimer = null;
+
+  function positionTip(tip, target) {
+    const rect = target.getBoundingClientRect();
+    const tipRect = tip.getBoundingClientRect();
+    const margin = 8;
+
+    let left = rect.left;
+    let top = rect.bottom + 6;
+
+    if (left + tipRect.width > window.innerWidth - margin) {
+      left = Math.max(margin, window.innerWidth - tipRect.width - margin);
+    }
+    if (left < margin) left = margin;
+
+    if (top + tipRect.height > window.innerHeight - margin) {
+      top = rect.top - tipRect.height - 6;
+    }
+    if (top < margin) top = margin;
+
+    tip.style.left = Math.round(left) + "px";
+    tip.style.top = Math.round(top) + "px";
+  }
+
+  function hideTip() {
+    clearTimeout(showTimer);
+    activeTarget = null;
+    const tip = document.getElementById("fmExcelHoverTip");
+    if (tip) tip.classList.remove("visible");
+  }
+
+  document.addEventListener("mouseover", function(e) {
+    const data = resolveTipData(e.target);
+    if (!data) {
+      if (activeTarget) hideTip();
+      return;
+    }
+    if (activeTarget === data.target) return;
+    activeTarget = data.target;
+    clearTimeout(showTimer);
+    showTimer = setTimeout(function() {
+      if (activeTarget !== data.target) return;
+      const tip = getOrCreateTip();
+      tip.querySelector(".fm-tip-title").textContent = data.title;
+      tip.querySelector(".fm-tip-desc").textContent = data.desc;
+      tip.style.left = "-9999px";
+      tip.style.top = "-9999px";
+      tip.classList.add("visible");
+      positionTip(tip, data.target);
+    }, 180);
+  }, true);
+
+  document.addEventListener("mouseout", function(e) {
+    if (!activeTarget) return;
+    if (!e.relatedTarget || !activeTarget.contains(e.relatedTarget)) {
+      hideTip();
+    }
+  }, true);
+
+  document.addEventListener("mousedown", hideTip, true);
+  window.addEventListener("scroll", hideTip, true);
+  window.addEventListener("resize", hideTip, true);
+})();
+</script>
+
 </body>
 </html>
