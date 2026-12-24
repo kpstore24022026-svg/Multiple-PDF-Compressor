@@ -1,1 +1,1 @@
-# FileEase - All-in-One PDF & Image Tools
+# FileMaster - All-in-One PDF & Image Tools
