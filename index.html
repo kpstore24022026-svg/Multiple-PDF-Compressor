@@ -40,6 +40,85 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Fira+Code:wght@400;700&family=Great+Vibes&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&family=Lato:wght@300;400;700;900&family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans+Devanagari:wght@400;700&family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Pacifico&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto:ital,wght@0,400;0,700;1,400;1,700&family=Sacramento&family=Satisfy&display=swap" rel="stylesheet">
+  <!-- Structured Data (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://multiple-pdf-compressor-gj1w.onrender.com/#website",
+        "url": "https://multiple-pdf-compressor-gj1w.onrender.com/",
+        "name": "FileMaster",
+        "description": "All-in-One private browser-based PDF, Image, OCR, ID Card & Resume tools.",
+        "inLanguage": ["en", "hi"]
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://multiple-pdf-compressor-gj1w.onrender.com/#webapp",
+        "name": "FileMaster — All-in-One PDF & Image Tools",
+        "url": "https://multiple-pdf-compressor-gj1w.onrender.com/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript. Works in Chrome, Edge, Firefox, and Safari.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "description": "Compress PDF, resize images, convert 500+ images to PDF, merge, split, rotate, crop, sign, watermark, OCR text extraction, password protect/unlock PDF, fill PDF forms, create passport photos, ID card generator with QR codes, ID card A4 print sheet, and resume & CV builder — 100% private in your browser.",
+        "image": "https://multiple-pdf-compressor-gj1w.onrender.com/og-preview.png",
+        "featureList": [
+          "Compress PDF to exact KB/MB target",
+          "Resize and Compress Images (JPG, PNG, WebP)",
+          "Merge PDF and Images",
+          "Split PDF by range, cuts, interval, or file size",
+          "Convert 500+ Images to PDF and PDF to Images",
+          "IMG / PDF to Text (OCR) for Hindi and English",
+          "Edit PDF and Image Studio",
+          "AI Background Remover",
+          "Passport Size Photo Maker with A4 Sheet",
+          "ID Card Generator Studio with QR Code and Bulk Excel",
+          "ID Card A4 Print Sheet with Zoom, Position and Crop",
+          "Resume and CV Builder (30 Templates, 1-Page & 2-Page)",
+          "Sign, Crop, Rotate, Watermark PDF and Images",
+          "Add Page Numbers, Header & Footer, Index / TOC & Bookmarks",
+          "Lock, Unlock and Interactive PDF Forms"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my PDF and image files uploaded to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All FileMaster tools process files 100% locally inside your web browser for complete privacy and speed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will downloaded PDFs upload smoothly to government and online portals?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. FileMaster exports portal-compatible PDF 1.4 files without object stream compression and sanitizes filenames automatically so uploads succeed reliably."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is FileMaster free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, all PDF, image, OCR, ID card, passport photo, and resume builder tools are completely free with no signup required."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <style id="dynamicPrintStyle"></style>
 
   <style>
@@ -9974,6 +10053,164 @@ html[data-theme="dark"] #fm8SuiteRoot .id-quick-drop-zone.drag-over {
   background: rgba(59, 130, 246, 0.16) !important;
 }
 
+/* ID Card Print Sheet: Adjust Controls & Cropper Modal */
+#fm8SuiteRoot .id-adjust-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+#fm8SuiteRoot .id-adjust-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+#fm8SuiteRoot .id-adjust-val {
+  color: var(--primary);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+#fm8SuiteRoot .id-slider-bar {
+  display: grid;
+  grid-template-columns: 28px 1fr 28px;
+  align-items: center;
+  gap: 6px;
+}
+#fm8SuiteRoot .id-nudge-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+}
+#fm8SuiteRoot .id-nudge-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-light);
+}
+#fm8SuiteRoot .id-nudge-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+#fm8SuiteRoot .id-adjust-slider {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+  height: 6px;
+}
+#fm8SuiteRoot .id-adjust-slider:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+#fm8SuiteRoot .id-side-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #CBD5E1;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+#fm8SuiteRoot .id-side-dot.loaded {
+  background: #16A34A;
+}
+#fm8SuiteRoot .id-crop-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+}
+#fm8SuiteRoot .id-crop-modal.open {
+  display: flex;
+}
+#fm8SuiteRoot .id-crop-card {
+  width: min(820px, 96vw);
+  max-height: 92vh;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#fm8SuiteRoot .id-crop-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--border);
+}
+#fm8SuiteRoot .id-crop-header h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+#fm8SuiteRoot .id-crop-stage {
+  flex: 1 1 auto;
+  min-height: 280px;
+  max-height: 58vh;
+  background: #0F172A;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#fm8SuiteRoot .id-crop-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 58vh;
+}
+#fm8SuiteRoot .id-crop-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 11px 18px;
+  border-top: 1px solid var(--border);
+  background: var(--background);
+}
+#fm8SuiteRoot .id-crop-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+html[data-theme="dark"] #fm8SuiteRoot .id-nudge-btn {
+  background: #1E293B !important;
+  border-color: #334155 !important;
+  color: #F1F5F9 !important;
+}
+html[data-theme="dark"] #fm8SuiteRoot .id-crop-card {
+  background: #111827 !important;
+  border-color: #283548 !important;
+}
+html[data-theme="dark"] #fm8SuiteRoot .id-crop-header h3 {
+  color: #F1F5F9 !important;
+}
+html[data-theme="dark"] #fm8SuiteRoot .id-crop-toolbar {
+  background: #0F172A !important;
+  border-top-color: #283548 !important;
+}
+
 #fm8SuiteRoot .upload-card {
   width: min(560px, 100%);
   padding: 32px 26px 26px;
@@ -10838,7 +11075,63 @@ html[data-theme="dark"] #fm8SuiteRoot .ws-meta-badge {
 #idCardGenView .tpl-school .idg-sig-wrap, #idCardGenView .tpl-school .idg-sig-wrap, #idg_hiddenRenderStage .tpl-school .idg-sig-wrap { background: #FFFFFF; border-radius: 3px; padding: 1px 4px; }
 #idCardGenView .idg-back-body, #idg_hiddenRenderStage .idg-back-body { padding: 13px 15px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; font-size: 0.72rem; position: relative; z-index: 2; color: #0F172A; }
 #idCardGenView .idg-qr-wrap, #idg_hiddenRenderStage .idg-qr-wrap { display: flex; flex-direction: column; align-items: center; margin: 2px 0; }
-#idCardGenView .idg-qr-box, #idg_hiddenRenderStage .idg-qr-box { background: #FFFFFF; padding: 4px; border: 1px solid #E2E8F0; border-radius: 6px; min-width: 72px; min-height: 72px; display: flex; align-items: center; justify-content: center; }
+#idCardGenView .idg-qr-box, #idg_hiddenRenderStage .idg-qr-box {
+  background: #FFFFFF !important;
+  padding: 5px;
+  border: 1px solid #CBD5E1;
+  border-radius: 7px;
+  min-width: 82px;
+  min-height: 82px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+#idCardGenView .idg-qr-box canvas,
+#idCardGenView .idg-qr-box img,
+#idg_hiddenRenderStage .idg-qr-box canvas,
+#idg_hiddenRenderStage .idg-qr-box img {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+#idCardGenView .idg-qr-preview-box {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+#idCardGenView .idg-qr-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+#idCardGenView .idg-qr-preview-pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: 'Fira Code', ui-monospace, monospace;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--text-main);
+  max-height: 130px;
+  overflow-y: auto;
+}
+html[data-theme="dark"] #idCardGenView .idg-qr-preview-box {
+  background: #0F172A !important;
+  border-color: #334155 !important;
+}
+html[data-theme="dark"] #idCardGenView .idg-qr-preview-head,
+html[data-theme="dark"] #idCardGenView .idg-qr-preview-pre {
+  color: #E2E8F0 !important;
+}
 #idCardGenView .idg-terms-box, #idg_hiddenRenderStage .idg-terms-box { color: #334155; line-height: 1.35; font-size: 0.68rem; white-space: pre-line; }
 
 /* Right Controls Sidebar */
@@ -11168,23 +11461,70 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
     #resumeBuilderView .mobile-tabs button.active { background: #2563eb; color: #fff; }
 
     /* Workspace */
-    #resumeBuilderView .workspace { display: flex; flex: 1; overflow: hidden; }
-    #resumeBuilderView .editor-pane {
-      width: 485px; max-width: 100%; background: var(--bg-panel);
-      border-right: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; flex-shrink: 0;
-    }
+    #resumeBuilderView .workspace { display: flex; flex: 1; overflow: hidden; min-height: 0; }
     #resumeBuilderView .editor-nav {
-      display: flex; background: #f8fafc; border-bottom: 1px solid var(--border);
-      padding: 6px 8px; gap: 4px; overflow-x: auto; flex-shrink: 0;
+      width: 192px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--sidebar-background);
+      border-right: 1px solid var(--border);
+      padding: 12px 10px;
+      gap: 4px;
+      overflow-y: auto;
+    }
+    #resumeBuilderView .editor-nav-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-light);
+      padding: 2px 10px 6px;
     }
     #resumeBuilderView .nav-tab {
-      padding: 7px 10px; border: none; background: transparent; border-radius: 6px;
-      font-size: 12px; font-weight: 600; color: var(--text-muted); cursor: pointer; white-space: nowrap;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 11px;
+      border: 1px solid transparent;
+      border-left: 3px solid transparent;
+      background: transparent;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      text-align: left;
+      transition: all 0.15s ease;
     }
-    #resumeBuilderView .nav-tab.active { background: #fff; color: #1d4ed8; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    #resumeBuilderView .nav-tab svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+    #resumeBuilderView .nav-tab:hover {
+      background: var(--background);
+      color: var(--text-main);
+    }
+    #resumeBuilderView .nav-tab.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary-border);
+      border-left-color: var(--primary);
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(37,99,235,0.08);
+    }
+    #resumeBuilderView .nav-tab.active svg { opacity: 1; }
+    #resumeBuilderView .editor-pane {
+      width: 430px; max-width: 100%; background: var(--bg-panel);
+      border-right: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; flex-shrink: 0; min-height: 0;
+    }
 
     #resumeBuilderView .completeness-bar {
-      padding: 7px 14px; background: #f8fafc; border-bottom: 1px solid #e2e8f0;
+      padding: 8px 14px; background: #f8fafc; border-bottom: 1px solid #e2e8f0;
       display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11.5px; flex-shrink: 0;
     }
     #resumeBuilderView .progress-track { flex: 1; height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
@@ -11327,7 +11667,7 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
     }
 
     /* A4 Sheet (Supports 1-Page & Auto-Overflow 2nd Page seamlessly!) */
-    #resumeBuilderView #resume-sheet {
+    #resumeBuilderView #rb_resume-sheet {
       width: 210mm;
       min-height: 297mm;
       background: #ffffff;
@@ -11569,12 +11909,25 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
 #resumeBuilderView .btn-group-label { display: none; }
 }
     @media (max-width: 960px) {
-#resumeBuilderView .mobile-tabs { display: flex; }
-      #resumeBuilderView .editor-pane { width: 100%; }
-      #resumeBuilderView .preview-pane { display: none; width: 100%; }
+      #resumeBuilderView .mobile-tabs { display: flex; }
+      #resumeBuilderView .workspace { flex-direction: column; }
+      #resumeBuilderView .editor-nav {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 6px 8px;
+      }
+      #resumeBuilderView .editor-nav-title { display: none; }
+      #resumeBuilderView .nav-tab { width: auto; border-left: 1px solid transparent; padding: 7px 10px; font-size: 12px; }
+      #resumeBuilderView .nav-tab.active { border-left-color: var(--primary-border); }
+      #resumeBuilderView .editor-pane { width: 100%; flex: 1; border-right: none; }
+      #resumeBuilderView .preview-pane { display: none; width: 100%; flex: 1; }
+      #resumeBuilderView.show-preview .editor-nav,
       #resumeBuilderView.show-preview .editor-pane { display: none; }
       #resumeBuilderView.show-preview .preview-pane { display: flex; }
-}
+    }
 
     /* =========================================================
        MULTI-PAGE A4 PRINT / PDF EXPORT WITH AUTOMATIC PAGE NUMBERS
@@ -11596,10 +11949,13 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
 #resumeBuilderView .btn-demo:hover { background: var(--primary); color: #ffffff; }
 #resumeBuilderView .btn-reset { color: var(--error); }
 #resumeBuilderView .editor-pane { background: var(--sidebar-background); border-right-color: var(--border); }
-#resumeBuilderView .editor-nav, #resumeBuilderView .completeness-bar, #resumeBuilderView .preview-toolbar {
+#resumeBuilderView .editor-nav {
   background: var(--background); border-color: var(--border); color: var(--text-secondary);
 }
-#resumeBuilderView .nav-tab.active { background: var(--white); color: var(--primary); }
+#resumeBuilderView .completeness-bar, #resumeBuilderView .preview-toolbar {
+  background: var(--background); border-color: var(--border); color: var(--text-secondary);
+}
+#resumeBuilderView .nav-tab.active { background: var(--primary-light); color: var(--primary); border-color: var(--primary-border); border-left-color: var(--primary); }
 #resumeBuilderView .section-card, #resumeBuilderView .tpl-card, #resumeBuilderView .cat-pill {
   background: var(--white); border-color: var(--border); color: var(--text-main);
 }
@@ -11609,6 +11965,36 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
 #resumeBuilderView .form-control { background: var(--white); border-color: var(--border); color: var(--text-main); }
 #resumeBuilderView .preview-pane { background: var(--workspace-background); }
 #resumeBuilderView #rb_resume-sheet { background-color: #ffffff !important; color: #1e293b !important; }
+html[data-theme="dark"] #resumeBuilderView .topbar,
+html[data-theme="dark"] #resumeBuilderView .editor-pane,
+html[data-theme="dark"] #resumeBuilderView .section-card,
+html[data-theme="dark"] #resumeBuilderView .tpl-card,
+html[data-theme="dark"] #resumeBuilderView .cat-pill,
+html[data-theme="dark"] #resumeBuilderView .form-control,
+html[data-theme="dark"] #resumeBuilderView .btn-light {
+  background: #111827; border-color: #283548; color: #F1F5F9;
+}
+html[data-theme="dark"] #resumeBuilderView .editor-nav,
+html[data-theme="dark"] #resumeBuilderView .completeness-bar,
+html[data-theme="dark"] #resumeBuilderView .preview-toolbar,
+html[data-theme="dark"] #resumeBuilderView .item-box,
+html[data-theme="dark"] #resumeBuilderView .sec-order-item,
+html[data-theme="dark"] #resumeBuilderView .btn-group {
+  background: #0F172A; border-color: #283548; color: #CBD5E1;
+}
+html[data-theme="dark"] #resumeBuilderView .section-card-title,
+html[data-theme="dark"] #resumeBuilderView .tpl-name,
+html[data-theme="dark"] #resumeBuilderView .form-group label,
+html[data-theme="dark"] #resumeBuilderView .item-box-top,
+html[data-theme="dark"] #resumeBuilderView .btn {
+  color: #E2E8F0;
+}
+html[data-theme="dark"] #resumeBuilderView .nav-tab:hover { background: rgba(59,130,246,0.12); color: #F1F5F9; }
+html[data-theme="dark"] #resumeBuilderView .nav-tab.active,
+html[data-theme="dark"] #resumeBuilderView .tpl-card.active {
+  background: rgba(59,130,246,0.2); border-color: #3B82F6; color: #93C5FD;
+}
+html[data-theme="dark"] #resumeBuilderView .preview-pane { background: #1E293B; }
 
 
 @media print {
@@ -11618,6 +12004,7 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
   }
   body.rb-printing #resumeBuilderView .topbar,
   body.rb-printing #resumeBuilderView .mobile-tabs,
+  body.rb-printing #resumeBuilderView .editor-nav,
   body.rb-printing #resumeBuilderView .editor-pane,
   body.rb-printing #resumeBuilderView .preview-toolbar,
   body.rb-printing #resumeBuilderView .page-marker { display: none !important; }
@@ -11635,11 +12022,65 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
 
 </style>
 <style id="minimalToolHomeStyle">
+  /* ================= MERGE ALL IMG TO PDF CHECKBOX ================= */
+  .merge-all-pdf-toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 11px 12px;
+    background: var(--primary-light);
+    border: 1px solid var(--primary-border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+  }
+  .merge-all-pdf-toggle:hover {
+    border-color: var(--primary);
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.10);
+  }
+  .merge-all-pdf-toggle input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 2px 0 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+    flex: 0 0 18px;
+  }
+  .merge-all-pdf-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .merge-all-pdf-copy strong {
+    font-size: 13px;
+    font-weight: 750;
+    color: var(--text-main);
+    line-height: 1.3;
+  }
+  .merge-all-pdf-copy small {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    line-height: 1.35;
+  }
+  html[data-theme="dark"] .merge-all-pdf-toggle {
+    background: rgba(37, 99, 235, 0.14);
+    border-color: rgba(96, 165, 250, 0.35);
+  }
+  html[data-theme="dark"] .merge-all-pdf-copy strong {
+    color: #F1F5F9;
+  }
+  html[data-theme="dark"] .merge-all-pdf-copy small {
+    color: #CBD5E1;
+  }
+
+  /* ================= UNIFIED TOOL UPLOAD INTERFACE ACROSS ALL TOOLS ================= */
   .upload-view.hidden {
     display: none !important;
   }
 
-  /* Hide tool details, workflow cards, and banners on all tool home pages */
+  /* Keep tool landing pages clean and focused by hiding bulky bottom promo/workflow blocks */
   #batchAppShell .workflow-cards-grid,
   #batchAppShell .promo-banner-slot,
   #mergePdfImgView .workflow-cards-grid,
@@ -11662,72 +12103,77 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
   #collageToolView .promo-banner-slot,
   #passportToolView .workflow-cards-grid,
   #passportToolView .promo-banner-slot,
-  #uploadIconBox,
-  #uploadTitle,
-  #uploadSubtitle,
-  #uploadView .upload-hint,
-  #mg_heroDropzone .upload-icons-row,
-  #mg_heroDropzone h1,
-  #mg_heroDropzone p,
-  #mg_heroDropzone .upload-hint,
-  #sp_heroDropzone .upload-icons-row,
-  #sp_heroDropzone h1,
-  #sp_heroDropzone p,
-  #sp_heroDropzone .upload-hint,
-  #pn_drop-zone h2,
-  #pn_drop-zone p,
-  #ocrWorkspaceView .ocr-header-bar,
-  #ocrDz .ocr-dz-icon,
-  #ocrDzTitle,
-  #ocrDzSub,
-  #ocrPasteBtn,
-  #ocrSampleBtn,
-  #ocrDz .ocr-chips,
-  #peDropCard .studio-empty-icon,
-  #peDropCard h3,
-  #peDropCard p,
-  #peDropCard .ed-btn:not(.ed-btn-primary),
-  #ieDropCard .studio-empty-icon,
-  #ieDropCard h3,
-  #ieDropCard p,
-  #ieDropCard .ed-btn:not(.ed-btn-primary),
-  #bw_uploadCard .upload-icons-row,
-  #bw_uploadCard h1,
-  #bw_uploadCard p,
-  #bw_uploadCard .upload-hint,
-  #bw_uploadCard .toolbar-btn,
-  #bgr_uploadCard .upload-icons-row,
-  #bgr_uploadCard h1,
-  #bgr_uploadCard p,
-  #bgr_uploadCard .upload-hint,
-  #bgr_uploadCard .toolbar-btn,
-  #col_uploadCard .upload-icons-row,
-  #col_uploadCard h1,
-  #col_uploadCard p,
-  #col_uploadCard .upload-hint,
-  #col_uploadCard .toolbar-btn,
-  #pp_uploadCard .upload-icons-row,
-  #pp_uploadCard h1,
-  #pp_uploadCard p,
-  #pp_uploadCard .upload-hint,
-  #pp_uploadCard .toolbar-btn,
-  #indexMakerView #uploadDropzone .upload-hero-icon,
-  #indexMakerView #uploadDropzone h1,
-  #indexMakerView #uploadDropzone p,
-  #indexMakerView #heroOpenProjectBtn,
-  #indexMakerView #uploadDropzone .upload-trust-row,
-  #watermarkView #empty-dropzone .upload-hero-icon,
-  #watermarkView #empty-dropzone h1,
-  #watermarkView #empty-dropzone p,
-  #watermarkView #empty-dropzone .upload-trust-row,
-  #fm8SuiteRoot .upload-card .upload-icon,
-  #fm8SuiteRoot .upload-card h1,
-  #fm8SuiteRoot .upload-card p,
-  #fm8SuiteRoot .upload-card .upload-hint {
+  #ocrWorkspaceView .ocr-header-bar {
     display: none !important;
   }
 
-  /* Remove card box chrome so only the Select File button remains on full-page workspace */
+  /* Uniform centered upload screen container for every tool */
+  #uploadView,
+  #mg_heroUploadSection,
+  #sp_dropzone,
+  #pn_upload-screen,
+  #peEmptyState,
+  #ieEmptyState,
+  #bw_uploadView,
+  #bgr_uploadView,
+  #col_uploadView,
+  #pp_uploadView,
+  #fm8SuiteRoot .upload-view {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    min-height: calc(100vh - var(--header-height) - 90px);
+    padding: 24px 16px !important;
+  }
+  #uploadView.hidden,
+  #mg_heroUploadSection.hidden,
+  #sp_dropzone.hidden,
+  #pn_upload-screen.hidden,
+  #peEmptyState.hidden,
+  #ieEmptyState.hidden,
+  #bw_uploadView.hidden,
+  #bgr_uploadView.hidden,
+  #col_uploadView.hidden,
+  #pp_uploadView.hidden,
+  #fm8SuiteRoot .upload-view.hidden {
+    display: none !important;
+  }
+
+  #indexMakerView.no-file-loaded .pdf-viewport,
+  #watermarkView.no-file-loaded .pdf-viewport {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 24px 16px !important;
+  }
+
+  #indexMakerView #emptyUploadView,
+  #watermarkView #empty-canvas-state {
+    width: min(620px, 100%) !important;
+    max-width: 620px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+
+  #ocrWorkspaceView.active:has(#ocrWorkspace[style*="none"]):has(#ocrEditorCard[style*="none"]) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 24px 16px !important;
+  }
+  #ocrWorkspaceView:has(#ocrWorkspace[style*="none"]):has(#ocrEditorCard[style*="none"]) .ocr-container {
+    width: min(620px, 100%) !important;
+    margin: 0 auto !important;
+  }
+  #ocrWorkspaceView:has(#ocrWorkspace[style*="none"]):has(#ocrEditorCard[style*="none"]) .ocr-card {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  /* Identical card styling across ALL 22 full-card upload tools */
   #uploadCard,
   #mg_heroDropzone,
   #sp_heroDropzone,
@@ -11741,120 +12187,413 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
   #indexMakerView #uploadDropzone,
   #watermarkView #empty-dropzone,
   #fm8SuiteRoot .upload-card,
-  #ocrWorkspaceView #ocrDz {
-    width: auto !important;
-    max-width: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    transform: none !important;
+  #ocrWorkspaceView #ocrDz:not(.compact) {
+    width: min(600px, 100%) !important;
+    max-width: 600px !important;
+    margin: 0 auto !important;
+    padding: 32px 28px 26px !important;
+    text-align: center !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    border: 2px dashed var(--primary-border) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 10px 32px rgba(23, 37, 84, 0.08) !important;
+    cursor: pointer !important;
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease !important;
   }
 
-  #ocrWorkspaceView #ocrDz.compact {
-    margin-bottom: 4px !important;
+  #uploadCard:hover,
+  #mg_heroDropzone:hover,
+  #sp_heroDropzone:hover,
+  #pn_drop-zone:hover,
+  #peDropCard:hover,
+  #ieDropCard:hover,
+  #bw_uploadCard:hover,
+  #bgr_uploadCard:hover,
+  #col_uploadCard:hover,
+  #pp_uploadCard:hover,
+  #indexMakerView #uploadDropzone:hover,
+  #watermarkView #empty-dropzone:hover,
+  #fm8SuiteRoot .upload-card:hover,
+  #ocrWorkspaceView #ocrDz:not(.compact):hover,
+  .upload-card.dragging,
+  .drop-zone.dragover {
+    border-color: var(--primary) !important;
+    box-shadow: 0 18px 42px rgba(37, 99, 235, 0.14) !important;
+    transform: translateY(-2px) !important;
   }
 
-  /* Center the Select File button cleanly across the entire tool workspace */
-  #uploadView,
-  #mg_heroUploadSection,
-  #sp_dropzone,
-  #pn_upload-screen,
-  #peEmptyState,
-  #ieEmptyState,
-  #bw_uploadView,
-  #bgr_uploadView,
-  #col_uploadView,
-  #pp_uploadView,
-  #fm8SuiteRoot .upload-view {
-    justify-content: center !important;
-    align-items: center !important;
-    padding: 20px !important;
+  html[data-theme="dark"] #uploadCard,
+  html[data-theme="dark"] #mg_heroDropzone,
+  html[data-theme="dark"] #sp_heroDropzone,
+  html[data-theme="dark"] #pn_drop-zone,
+  html[data-theme="dark"] #peDropCard,
+  html[data-theme="dark"] #ieDropCard,
+  html[data-theme="dark"] #bw_uploadCard,
+  html[data-theme="dark"] #bgr_uploadCard,
+  html[data-theme="dark"] #col_uploadCard,
+  html[data-theme="dark"] #pp_uploadCard,
+  html[data-theme="dark"] #indexMakerView #uploadDropzone,
+  html[data-theme="dark"] #watermarkView #empty-dropzone,
+  html[data-theme="dark"] #fm8SuiteRoot .upload-card,
+  html[data-theme="dark"] #ocrWorkspaceView #ocrDz:not(.compact) {
+    background: rgba(15, 23, 42, 0.94) !important;
+    border-color: rgba(96, 165, 250, 0.4) !important;
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.42) !important;
   }
 
-  #indexMakerView.no-file-loaded .pdf-viewport,
-  #watermarkView.no-file-loaded .pdf-viewport {
+  /* Consistent tool icon badge */
+  #uploadCard .upload-icon,
+  #mg_heroDropzone .upload-icon,
+  #sp_heroDropzone .upload-icon,
+  #peDropCard .studio-empty-icon,
+  #ieDropCard .studio-empty-icon,
+  #bw_uploadCard .upload-icon,
+  #bgr_uploadCard .upload-icon,
+  #col_uploadCard .upload-icon,
+  #pp_uploadCard .upload-icon,
+  #indexMakerView #uploadDropzone .upload-hero-icon,
+  #watermarkView #empty-dropzone .upload-hero-icon,
+  #fm8SuiteRoot .upload-card .upload-icon,
+  #ocrWorkspaceView #ocrDz:not(.compact) .ocr-dz-icon {
+    width: 56px !important;
+    height: 56px !important;
+    display: inline-grid !important;
+    place-items: center !important;
+    margin: 0 auto 14px !important;
+    border-radius: 16px !important;
+    color: var(--primary) !important;
+    background: linear-gradient(145deg, var(--primary-light), #DBEAFE) !important;
+    border: 1px solid var(--primary-border) !important;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.14) !important;
+  }
+  #mg_heroDropzone .upload-icons-row,
+  #sp_heroDropzone .upload-icons-row,
+  #bw_uploadCard .upload-icons-row,
+  #bgr_uploadCard .upload-icons-row,
+  #col_uploadCard .upload-icons-row,
+  #pp_uploadCard .upload-icons-row {
     display: flex !important;
-    align-items: center !important;
     justify-content: center !important;
-    padding: 20px !important;
+    gap: 10px !important;
+    margin-bottom: 12px !important;
   }
-
-  #indexMakerView #emptyUploadView,
-  #watermarkView #empty-canvas-state {
-    width: auto !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
-  #ocrWorkspaceView.active:has(#ocrWorkspace[style*="none"]):has(#ocrEditorCard[style*="none"]) {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 20px !important;
-  }
-
-  #ocrWorkspaceView:has(#ocrWorkspace[style*="none"]):has(#ocrEditorCard[style*="none"]) .ocr-container {
-    width: auto !important;
+  #mg_heroDropzone .upload-icons-row .upload-icon,
+  #sp_heroDropzone .upload-icons-row .upload-icon,
+  #bw_uploadCard .upload-icons-row .upload-icon,
+  #bgr_uploadCard .upload-icons-row .upload-icon,
+  #col_uploadCard .upload-icons-row .upload-icon,
+  #pp_uploadCard .upload-icons-row .upload-icon {
     margin: 0 !important;
   }
 
-  #ocrWorkspaceView:has(#ocrWorkspace[style*="none"]):has(#ocrEditorCard[style*="none"]) .ocr-card {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding: 0 !important;
+  /* Consistent heading & subtitle */
+  #uploadCard h1,
+  #mg_heroDropzone h1,
+  #sp_heroDropzone h1,
+  #pn_drop-zone h2,
+  #peDropCard h3,
+  #ieDropCard h3,
+  #bw_uploadCard h1,
+  #bgr_uploadCard h1,
+  #col_uploadCard h1,
+  #pp_uploadCard h1,
+  #indexMakerView #uploadDropzone h1,
+  #watermarkView #empty-dropzone h1,
+  #fm8SuiteRoot .upload-card h1,
+  #ocrWorkspaceView #ocrDz:not(.compact) #ocrDzTitle {
+    margin: 0 0 8px !important;
+    font-size: 22px !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.4px !important;
+    color: var(--text-main) !important;
+  }
+  html[data-theme="dark"] #uploadCard h1,
+  html[data-theme="dark"] #mg_heroDropzone h1,
+  html[data-theme="dark"] #sp_heroDropzone h1,
+  html[data-theme="dark"] #pn_drop-zone h2,
+  html[data-theme="dark"] #peDropCard h3,
+  html[data-theme="dark"] #ieDropCard h3,
+  html[data-theme="dark"] #bw_uploadCard h1,
+  html[data-theme="dark"] #bgr_uploadCard h1,
+  html[data-theme="dark"] #col_uploadCard h1,
+  html[data-theme="dark"] #pp_uploadCard h1,
+  html[data-theme="dark"] #indexMakerView #uploadDropzone h1,
+  html[data-theme="dark"] #watermarkView #empty-dropzone h1,
+  html[data-theme="dark"] #fm8SuiteRoot .upload-card h1,
+  html[data-theme="dark"] #ocrWorkspaceView #ocrDz:not(.compact) #ocrDzTitle {
+    color: #F8FAFC !important;
   }
 
-  /* Consistent Select File button sizing across all tools */
+  /* Hide redundant per-tool old hints/subtitles when unified guide box is injected */
+  .fm-has-unified-guide > p:not(.fm-keep-desc),
+  .fm-has-unified-guide > .upload-hint,
+  .fm-has-unified-guide > .upload-trust-row,
+  .fm-has-unified-guide > .ocr-chips,
+  .fm-has-unified-guide > #ocrDzSub {
+    display: none !important;
+  }
+
+  /* Short How-to-Use guide box inside every tool's upload card */
+  .fm-tool-guide-box {
+    margin: 10px auto 18px;
+    padding: 12px 14px;
+    text-align: left;
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    max-width: 520px;
+    width: 100%;
+    cursor: default;
+  }
+  .fm-tool-guide-summary {
+    font-size: 12.8px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    margin: 0 0 9px;
+  }
+  .fm-tool-guide-summary strong {
+    color: var(--text-main);
+    font-weight: 750;
+  }
+  .fm-tool-guide-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 560px) {
+    .fm-tool-guide-steps {
+      grid-template-columns: 1fr;
+    }
+  }
+  .fm-guide-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 7px 8px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 9px;
+    font-size: 11.2px;
+    line-height: 1.32;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+  .fm-guide-step-num {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    border-radius: 99px;
+    background: var(--primary);
+    color: #FFFFFF;
+    font-size: 10.5px;
+    font-weight: 800;
+    display: inline-grid;
+    place-items: center;
+  }
+  .fm-unified-drop-chips {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+    cursor: default;
+  }
+  .fm-drop-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: var(--primary-light);
+    border: 1px solid var(--primary-border);
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .fm-drop-chip.safe {
+    background: #F0FDF4;
+    border-color: #BBF7D0;
+    color: #15803D;
+  }
+  .fm-drop-chip.fmt {
+    background: #F1F5F9;
+    border-color: #CBD5E1;
+    color: #334155;
+  }
+  .fm-paste-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 10px 18px;
+    margin-left: 8px;
+    border-radius: 10px;
+    border: 1px solid var(--primary-border);
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: all 180ms ease;
+    vertical-align: middle;
+  }
+  .fm-paste-btn:hover {
+    background: #DBEAFE;
+    border-color: var(--primary);
+    transform: translateY(-1px);
+  }
+  html[data-theme="dark"] .fm-tool-guide-box {
+    background: rgba(30, 41, 59, 0.72);
+    border-color: rgba(148, 163, 184, 0.25);
+  }
+  html[data-theme="dark"] .fm-tool-guide-summary {
+    color: #CBD5E1;
+  }
+  html[data-theme="dark"] .fm-tool-guide-summary strong {
+    color: #F8FAFC;
+  }
+  html[data-theme="dark"] .fm-guide-step {
+    background: rgba(15, 23, 42, 0.8);
+    border-color: rgba(148, 163, 184, 0.22);
+    color: #CBD5E1;
+  }
+  html[data-theme="dark"] .fm-drop-chip {
+    background: rgba(37, 99, 235, 0.16);
+    border-color: rgba(96, 165, 250, 0.35);
+    color: #93C5FD;
+  }
+  html[data-theme="dark"] .fm-drop-chip.safe {
+    background: rgba(22, 163, 74, 0.16);
+    border-color: rgba(74, 222, 128, 0.35);
+    color: #86EFAC;
+  }
+  html[data-theme="dark"] .fm-drop-chip.fmt {
+    background: rgba(51, 65, 85, 0.7);
+    border-color: rgba(148, 163, 184, 0.3);
+    color: #E2E8F0;
+  }
+  html[data-theme="dark"] .fm-paste-btn {
+    background: rgba(37, 99, 235, 0.18);
+    border-color: rgba(96, 165, 250, 0.4);
+    color: #93C5FD;
+  }
+
+  /* Compact inline guide banner for ID Card Print Sheet (which shows live canvas immediately) */
+  .fm-inline-guide-strip {
+    margin: 0 0 10px;
+    padding: 9px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--primary-border);
+    border-radius: 10px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .fm-inline-guide-strip strong {
+    color: var(--text-main);
+  }
+  html[data-theme="dark"] .fm-inline-guide-strip {
+    background: rgba(15, 23, 42, 0.85);
+    border-color: rgba(96, 165, 250, 0.35);
+    color: #CBD5E1;
+  }
+  html[data-theme="dark"] .fm-inline-guide-strip strong {
+    color: #F8FAFC;
+  }
+
+  /* Consistent Select File button sizing across ALL tools */
+  #selectFilesButton,
+  #mg_heroSelectBtn,
+  #sp_heroSelectBtn,
   #pn_drop-zone .btn-primary,
   #ocrDz:not(.compact) #ocrUploadBtn,
   #peDropCard .ed-btn-primary,
   #ieDropCard .ed-btn-primary,
   #heroOpenPdfBtn,
-  #empty-upload-btn {
+  #empty-upload-btn,
+  #fm8SuiteRoot .upload-card .select-button,
+  #bw_uploadCard .select-button,
+  #bgr_uploadCard .select-button,
+  #col_uploadCard .select-button,
+  #pp_uploadCard .select-button {
     min-width: 195px;
-    min-height: 46px;
-    padding: 11px 24px !important;
+    min-height: 44px;
+    padding: 10px 22px !important;
     border-radius: 10px !important;
     font-weight: 800 !important;
     font-size: 13.5px !important;
     display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
     color: #FFFFFF !important;
     background: linear-gradient(135deg, #3B82F6, var(--primary)) !important;
     border: 0 !important;
     box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22) !important;
-    cursor: pointer;
-    transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+    cursor: pointer !important;
+    transition: background 180ms ease, box-shadow 180ms ease, transform 180ms ease !important;
+    vertical-align: middle;
   }
 
+  #selectFilesButton:hover,
+  #mg_heroSelectBtn:hover,
+  #sp_heroSelectBtn:hover,
   #pn_drop-zone .btn-primary:hover,
   #ocrDz:not(.compact) #ocrUploadBtn:hover,
   #peDropCard .ed-btn-primary:hover,
   #ieDropCard .ed-btn-primary:hover,
   #heroOpenPdfBtn:hover,
-  #empty-upload-btn:hover {
+  #empty-upload-btn:hover,
+  #fm8SuiteRoot .upload-card .select-button:hover,
+  #bw_uploadCard .select-button:hover,
+  #bgr_uploadCard .select-button:hover,
+  #col_uploadCard .select-button:hover,
+  #pp_uploadCard .select-button:hover {
     background: var(--primary-hover) !important;
     box-shadow: 0 11px 24px rgba(29, 78, 216, 0.26) !important;
-    transform: translateY(-2px);
+    transform: translateY(-2px) !important;
   }
 
+  #ocrWorkspaceView #ocrDz.compact {
+    margin-bottom: 6px !important;
+  }
+  #ocrWorkspaceView #ocrDz.compact .fm-tool-guide-box,
+  #ocrWorkspaceView #ocrDz.compact .fm-unified-drop-chips,
+  #ocrWorkspaceView #ocrDz.compact .fm-paste-btn {
+    display: none !important;
+  }
+
+  /* Full-page drop overlay (shared by EVERY tool) */
   .drop-overlay {
-    z-index: 350 !important;
+    z-index: 450 !important;
+    backdrop-filter: blur(6px);
   }
-
+  .drop-overlay strong {
+    font-size: 20px !important;
+    margin-top: 8px;
+  }
   html[data-theme="dark"] .drop-overlay {
     background: rgba(15, 23, 42, 0.92) !important;
     color: #60A5FA !important;
   }
-
   html[data-theme="dark"] .drop-overlay strong {
     color: #F1F5F9 !important;
+  }
+  .fm-drop-subhint {
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+  html[data-theme="dark"] .fm-drop-subhint {
+    color: #CBD5E1;
   }
 </style>
 </head>
@@ -12284,6 +13023,13 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
             <button type="button" class="page-pill active" data-pagefit="fit">Original Image Fit</button>
             <button type="button" class="page-pill" data-pagefit="a4">Standard A4 Page</button>
           </div>
+          <label class="merge-all-pdf-toggle" id="mergeAllImgPdfRow" for="mergeAllImgToPdfCheckbox">
+            <input type="checkbox" id="mergeAllImgToPdfCheckbox" />
+            <span class="merge-all-pdf-copy">
+              <strong>Merge all IMG to single PDF file</strong>
+              <small>Combine all uploaded images into 1 single PDF file in order.</small>
+            </span>
+          </label>
         </div>
 
         <!-- Output Image Format selector for PDF to IMG -->
@@ -13152,7 +13898,7 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
         <div class="summary-box" id="sp_livePreviewSummary"><span>Output Preview</span><strong id="sp_previewPartsCount">0 PDF File(s)</strong></div>
         <div class="setting-block">
           <label for="sp_namePrefix" class="section-label">Output File Name Prefix</label>
-          <div class="filename-input-group"><input type="text" id="sp_namePrefix" placeholder="Split_Part" /><span class="filename-ext-badge">_1.pdf</span></div>
+          <div class="filename-input-group"><input type="text" id="sp_namePrefix" placeholder="document" /><span class="filename-ext-badge">_1-3.pdf</span></div>
         </div>
         <div class="privacy-note">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 10V8a4 4 0 0 1 8 0v2m-9 0h10a1 1 0 0 1 1 1v8H6v-8a1 1 0 0 1 1-1Z"/></svg>
@@ -15033,13 +15779,61 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
           const cleanExt = ext.replace(/^\.+/, "").toLowerCase();
           const reExt = new RegExp("\\." + cleanExt + "$", "i");
           base = base.replace(reExt, "");
+          if (base.length > 110) base = base.slice(0, 110).replace(/[._-]+$/, "") || fallback;
           return `${base}.${cleanExt}`;
         }
-        return base;
+        // Preserve extension if caller already passed full filename
+        const dotIdx = base.lastIndexOf(".");
+        if (dotIdx > 0 && dotIdx > base.length - 8) {
+          const stem = base.slice(0, dotIdx).slice(0, 110).replace(/[._-]+$/, "") || fallback;
+          const fileExt = base.slice(dotIdx + 1).toLowerCase().replace(/[^a-z0-9]/g, "");
+          return fileExt ? `${stem}.${fileExt}` : stem;
+        }
+        return base.slice(0, 110).replace(/[._-]+$/, "") || fallback;
       }
 
       window.normalizePdfBytesForPortals = normalizePdfBytesForPortals;
       window.sanitizePortalFilename = sanitizePortalFilename;
+
+      // Global Portal-Safe Download Hardening:
+      // 1) Force PDF-Lib saves to classic PDF 1.4 without object streams so govt/bank/job portals never reject uploads.
+      if (window.PDFLib && PDFLib.PDFDocument && PDFLib.PDFDocument.prototype && !PDFLib.PDFDocument.prototype.__fmPortalPatched) {
+        const origPdfLibSave = PDFLib.PDFDocument.prototype.save;
+        PDFLib.PDFDocument.prototype.save = async function(options = {}) {
+          const safeOpts = Object.assign({}, options, {
+            useObjectStreams: false,
+            addDefaultPage: options && options.addDefaultPage === true ? true : false
+          });
+          const raw = await origPdfLibSave.call(this, safeOpts);
+          return normalizePdfBytesForPortals(raw);
+        };
+        PDFLib.PDFDocument.prototype.__fmPortalPatched = true;
+      }
+
+      // 2) Sanitize filenames & guarantee exact PDF MIME type on all FileSaver downloads.
+      if (typeof window.saveAs === "function" && !window.saveAs.__fmPortalPatched) {
+        const origSaveAs = window.saveAs;
+        const wrappedSaveAs = function(blob, name, opts) {
+          let safeName = name ? sanitizePortalFilename(name, "document") : undefined;
+          let safeBlob = blob;
+          if (safeBlob instanceof Blob && safeName && /\.pdf$/i.test(safeName) && safeBlob.type !== "application/pdf") {
+            safeBlob = new Blob([safeBlob], { type: "application/pdf" });
+          }
+          return origSaveAs.call(this, safeBlob, safeName, opts);
+        };
+        wrappedSaveAs.__fmPortalPatched = true;
+        window.saveAs = wrappedSaveAs;
+      }
+
+      // 3) Sanitize filenames on all jsPDF downloads.
+      if (window.jspdf && window.jspdf.jsPDF && window.jspdf.jsPDF.prototype && !window.jspdf.jsPDF.prototype.__fmPortalPatched) {
+        const origJsPdfSave = window.jspdf.jsPDF.prototype.save;
+        window.jspdf.jsPDF.prototype.save = function(filename, options) {
+          const safeName = sanitizePortalFilename(filename || "document.pdf", "document", "pdf");
+          return origJsPdfSave.call(this, safeName, options);
+        };
+        window.jspdf.jsPDF.prototype.__fmPortalPatched = true;
+      }
 
       // ================= SHARED HEADER & NAVIGATION STATE =================
       const batchAppShell = document.getElementById("batchAppShell");
@@ -15226,6 +16020,7 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
       const customDesc = document.getElementById("customDesc");
       const customInputLabel = document.getElementById("customInputLabel");
       const pageSizeRow = document.getElementById("pageSizeRow");
+      const mergeAllImgToPdfCheckbox = document.getElementById("mergeAllImgToPdfCheckbox");
       const imgFormatRow = document.getElementById("imgFormatRow");
       const privacyNoteText = document.getElementById("privacyNoteText");
 
@@ -15272,6 +16067,29 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
       let selectedUnit = "KB";
       let selectedPageFit = "fit";
       let selectedImgFormat = "jpg";
+
+      function isMergeAllImgToPdf() {
+        return activeTool === "img2pdf" && !!(mergeAllImgToPdfCheckbox && mergeAllImgToPdfCheckbox.checked);
+      }
+
+      function syncImg2PdfMergeModeUi() {
+        if (activeTool !== "img2pdf") return;
+        const mergeAll = isMergeAllImgToPdf();
+        if (mergeAll) {
+          settingsSubtitle.textContent = "All uploaded images will be combined into one single PDF file.";
+          privacyNoteText.textContent = "All uploaded images are merged into a single PDF file locally inside your browser without uploading.";
+          actionButtonText.textContent = "Merge to 1 PDF";
+        } else {
+          settingsSubtitle.textContent = "Each image will be converted into an individual PDF file.";
+          privacyNoteText.textContent = "500+ images are converted individually into PDFs inside your browser and packed into a ZIP locally.";
+          actionButtonText.textContent = "Convert to PDFs";
+        }
+        updateEstimate();
+      }
+
+      if (mergeAllImgToPdfCheckbox) {
+        mergeAllImgToPdfCheckbox.addEventListener("change", syncImg2PdfMergeModeUi);
+      }
       let dragDepth = 0;
       const MAX_PREVIEW_CARDS = 60;
 
@@ -15479,7 +16297,30 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
           return;
         }
 
+        if (tool === "idcardgen" || tool === "resumebuilder") {
+          if (tool === "idcardgen") {
+            document.title = "ID Card Generator Studio — FileMaster";
+            brandMarkIcon.innerHTML = sharedIcons.brandPassport;
+            brandNameText.innerHTML = `IDCard<span>Generator</span>`;
+          } else {
+            document.title = "Resume & CV Builder — FileMaster";
+            brandMarkIcon.innerHTML = sharedIcons.brandPdf;
+            brandNameText.innerHTML = `Resume<span>Builder</span>`;
+          }
+          if (window.lucide) lucide.createIcons();
+          return;
+        }
+
         if (tool === "editStudio" || tool === "editPdf" || tool === "editImg") {
+          if (tool === "editImg") window.studioCurrentMedia = "img";
+          else if (tool === "editPdf") window.studioCurrentMedia = "pdf";
+          if (window.studioCurrentMedia === "img") {
+            pdfEditorView.classList.remove("active");
+            imgEditorView.classList.add("active");
+          } else {
+            imgEditorView.classList.remove("active");
+            pdfEditorView.classList.add("active");
+          }
           document.title = "Edit PDF/IMG — Interactive Document & Image Studio";
           brandMarkIcon.innerHTML = sharedIcons.brandEditPdf;
           brandNameText.innerHTML = `Edit<span>PDF/IMG</span>`;
@@ -15650,6 +16491,7 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
           targetSizeInput.value = "300";
           privacyNoteText.textContent = "500+ images are converted individually into PDFs inside your browser and packed into a ZIP locally.";
           actionButtonText.textContent = "Convert to PDFs";
+          syncImg2PdfMergeModeUi();
 
           dropOverlayIcon.innerHTML = sharedIcons.uploadImg;
           dropOverlayText.textContent = "Drop 500+ images here to convert to PDF";
@@ -15879,19 +16721,26 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
         }
 
         if (activeTool === "img2pdf") {
-          estimatedHeadingText.textContent = "Estimated PDF batch output";
+          const mergeAll = isMergeAllImgToPdf();
+          estimatedHeadingText.textContent = mergeAll ? "Estimated single PDF output" : "Estimated PDF batch output";
           let ratio = mode === "light" ? 0.85 : 0.55;
           let estimated = original * ratio;
 
           if (mode === "custom") {
-            estimated = loadedFiles.reduce((sum, item) => {
-              return sum + Math.min(item.file.size, targetBytesPerFile());
-            }, 0);
+            if (mergeAll) {
+              estimated = loadedFiles.length ? Math.min(original, targetBytesPerFile()) : 0;
+            } else {
+              estimated = loadedFiles.reduce((sum, item) => {
+                return sum + Math.min(item.file.size, targetBytesPerFile());
+              }, 0);
+            }
           }
 
           originalSize.textContent = formatBytes(original);
           estimatedSize.textContent = formatBytes(estimated);
-          estimatedPercent.textContent = `${loadedFiles.length} ${loadedFiles.length === 1 ? "PDF" : "PDFs"}`;
+          estimatedPercent.textContent = mergeAll
+            ? `1 PDF (${loadedFiles.length} ${loadedFiles.length === 1 ? "page" : "pages"})`
+            : `${loadedFiles.length} ${loadedFiles.length === 1 ? "PDF" : "PDFs"}`;
           savingFill.style.width = loadedFiles.length ? "75%" : "55%";
           return;
         }
@@ -16676,6 +17525,79 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
         return pdfBytes;
       }
 
+      async function buildMergedImagesPdf(items, mode) {
+        let maxDim = 2000;
+        let quality = 0.80;
+
+        if (mode === "light") {
+          maxDim = 2800;
+          quality = 0.92;
+        } else if (mode === "custom") {
+          const perPageTarget = targetBytesPerFile() / Math.max(1, items.length);
+          if (perPageTarget < 60000) {
+            maxDim = 1100;
+            quality = 0.45;
+          } else if (perPageTarget < 140000) {
+            maxDim = 1450;
+            quality = 0.62;
+          } else if (perPageTarget < 260000) {
+            maxDim = 1800;
+            quality = 0.74;
+          } else {
+            maxDim = 2200;
+            quality = 0.84;
+          }
+        }
+
+        const pdfDoc = await PDFLib.PDFDocument.create();
+        for (let index = 0; index < items.length; index++) {
+          const item = items[index];
+          const pct = ((index + 1) / items.length) * 95;
+          setProgress(pct, `(${index + 1}/${items.length}) ${item.file.name}`, `Merging image ${index + 1} of ${items.length} into single PDF…`);
+          const img = await loadImageFromFile(item.file);
+          const { bytes: jpgBytes, width: w, height: h } = await encodeImageForPdf(img, maxDim, quality);
+          const embeddedImg = await pdfDoc.embedJpg(jpgBytes);
+
+          if (selectedPageFit === "a4") {
+            const isLandscape = w > h;
+            const pageW = isLandscape ? 841.89 : 595.28;
+            const pageH = isLandscape ? 595.28 : 841.89;
+            const margin = 20;
+            const availW = pageW - margin * 2;
+            const availH = pageH - margin * 2;
+            const ratio = Math.min(availW / w, availH / h);
+            const drawW = w * ratio;
+            const drawH = h * ratio;
+
+            const page = pdfDoc.addPage([pageW, pageH]);
+            page.drawImage(embeddedImg, {
+              x: margin + (availW - drawW) / 2,
+              y: margin + (availH - drawH) / 2,
+              width: drawW,
+              height: drawH
+            });
+          } else {
+            const ptW = Math.max(50, w * 0.75);
+            const ptH = Math.max(50, h * 0.75);
+            const page = pdfDoc.addPage([ptW, ptH]);
+            page.drawImage(embeddedImg, { x: 0, y: 0, width: ptW, height: ptH });
+          }
+
+          if (index % 4 === 0) await new Promise(resolve => setTimeout(resolve, 0));
+        }
+
+        pdfDoc.setProducer("FileMaster ImgToPDF");
+        pdfDoc.setCreator("FileMaster");
+        pdfDoc.setCreationDate(new Date());
+
+        const rawBytes = await pdfDoc.save({ useObjectStreams: false });
+        const compatBytes = new Uint8Array(rawBytes);
+        if (compatBytes.length > 8 && compatBytes[0] === 0x25 && compatBytes[1] === 0x50 && compatBytes[2] === 0x44 && compatBytes[3] === 0x46 && compatBytes[5] === 0x31 && compatBytes[6] === 0x2E && compatBytes[7] === 0x37) {
+          compatBytes[7] = 0x34;
+        }
+        return compatBytes;
+      }
+
       async function startProcessing() {
         if (!loadedFiles.length || isProcessing) return;
 
@@ -16695,7 +17617,7 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
 
         if (activeTool === "pdf") progressTitle.textContent = "Compressing your PDFs";
         else if (activeTool === "img") progressTitle.textContent = "Resizing your images";
-        else if (activeTool === "img2pdf") progressTitle.textContent = "Converting Images to PDFs";
+        else if (activeTool === "img2pdf") progressTitle.textContent = isMergeAllImgToPdf() ? "Merging Images into Single PDF" : "Converting Images to PDFs";
         else progressTitle.textContent = "Converting PDF Pages to Images";
 
         progressModal.classList.add("visible");
@@ -16721,16 +17643,32 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
               processedResults.push({ name, blob, width, height, url: URL.createObjectURL(blob), originalSize: item.file.size, compressedSize: blob.size });
             }
           } else if (activeTool === "img2pdf") {
-            const usedNames = new Map();
-            for (let index = 0; index < loadedFiles.length; index++) {
-              const item = loadedFiles[index];
-              const pdfBytes = await convertSingleImageToPdf(item, index, loadedFiles.length);
-              const blob = new Blob([pdfBytes], { type: "application/pdf" });
-              let rawName = outputFileName(item.file.name);
-              const count = usedNames.get(rawName.toLowerCase()) || 0;
-              usedNames.set(rawName.toLowerCase(), count + 1);
-              if (count > 0) rawName = rawName.replace(/\.pdf$/i, `-(${count}).pdf`);
-              processedResults.push({ name: rawName, blob, url: URL.createObjectURL(blob), originalSize: item.file.size, compressedSize: blob.size });
+            if (isMergeAllImgToPdf()) {
+              const totalOriginalSize = totalOriginalBytes();
+              const mergedBytes = await buildMergedImagesPdf(loadedFiles, getSelectedMode());
+              const blob = new Blob([mergedBytes], { type: "application/pdf" });
+              const firstBase = safeFileName((loadedFiles[0]?.file?.name || "images").replace(/\.(jpe?g|png|webp)$/i, ""));
+              const outName = loadedFiles.length === 1 ? `${firstBase}.pdf` : `${firstBase}-merged-${loadedFiles.length}-images.pdf`;
+              processedResults.push({
+                name: outName,
+                blob,
+                url: URL.createObjectURL(blob),
+                originalSize: totalOriginalSize,
+                compressedSize: blob.size,
+                pageCount: loadedFiles.length
+              });
+            } else {
+              const usedNames = new Map();
+              for (let index = 0; index < loadedFiles.length; index++) {
+                const item = loadedFiles[index];
+                const pdfBytes = await convertSingleImageToPdf(item, index, loadedFiles.length);
+                const blob = new Blob([pdfBytes], { type: "application/pdf" });
+                let rawName = outputFileName(item.file.name);
+                const count = usedNames.get(rawName.toLowerCase()) || 0;
+                usedNames.set(rawName.toLowerCase(), count + 1);
+                if (count > 0) rawName = rawName.replace(/\.pdf$/i, `-(${count}).pdf`);
+                processedResults.push({ name: rawName, blob, url: URL.createObjectURL(blob), originalSize: item.file.size, compressedSize: blob.size });
+              }
             }
             sharedPdfCanvas.width = 1;
             sharedPdfCanvas.height = 1;
@@ -16749,7 +17687,9 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
             activeTool === "pdf2img"
               ? `${processedResults.length} images extracted from PDF!`
               : (activeTool === "img2pdf"
-                ? `${processedResults.length} individual PDFs ready below!`
+                ? (isMergeAllImgToPdf()
+                  ? `All ${loadedFiles.length} images merged into 1 PDF file!`
+                  : `${processedResults.length} individual PDFs ready below!`)
                 : (activeTool === "pdf" ? "PDF compression completed!" : "Images resized successfully!")),
             "success"
           );
@@ -16773,7 +17713,9 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
           resultsListHeading.textContent = `Resized Image Files (${processedResults.length})`;
         } else if (activeTool === "img2pdf") {
           resultsTitle.textContent = "PDF Conversion Complete";
-          resultsListHeading.textContent = `Converted Single PDF Files (${processedResults.length})`;
+          resultsListHeading.textContent = isMergeAllImgToPdf()
+            ? `Merged Single PDF File (${processedResults.length})`
+            : `Converted Single PDF Files (${processedResults.length})`;
         } else {
           resultsTitle.textContent = "PDF to Image Complete";
           resultsListHeading.textContent = `Extracted Page Images (${processedResults.length})`;
@@ -16847,7 +17789,9 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
         if (activeTool === "pdf2img") {
           resultsDescription.textContent = `Extracted ${processedResults.length} page ${processedResults.length === 1 ? "image" : "images"} (${formatBytes(totalAfter)} total).`;
         } else if (activeTool === "img2pdf") {
-          resultsDescription.textContent = `Converted ${processedResults.length} ${processedResults.length === 1 ? "image" : "images"} into individual PDFs (${formatBytes(totalAfter)} total).`;
+          resultsDescription.textContent = isMergeAllImgToPdf()
+            ? `Merged ${loadedFiles.length} ${loadedFiles.length === 1 ? "image" : "images"} into 1 single PDF file (${formatBytes(totalAfter)}).`
+            : `Converted ${processedResults.length} ${processedResults.length === 1 ? "image" : "images"} into individual PDFs (${formatBytes(totalAfter)} total).`;
         } else if (totalAfter < totalBefore) {
           const totalSaving = Math.round((1 - totalAfter / totalBefore) * 100);
           resultsDescription.textContent = activeTool === "pdf"
@@ -17215,9 +18159,11 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
       }
     });
 
-    // Global Clipboard Paste Listener (Routes to Edit PDF or Edit IMG when active)
+    // Global Clipboard Paste Listener (skipped when unified editStudio paste handler handles it)
     window.addEventListener('paste', async (e) => {
       if (window.activeAppTool !== 'editPdf' && window.activeAppTool !== 'editImg') return;
+      const activeEl = document.activeElement;
+      if (activeEl && (activeEl.isContentEditable || ((activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA') && activeEl.type !== 'file'))) return;
       const items = e.clipboardData?.items;
       if (!items) return;
       for (const item of items) {
@@ -25310,7 +26256,7 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
 
       originalFileName = file.name.replace(/\.pdf$/i, '');
       totalFileSizeBytes = file.size;
-      document.getElementById('sp_namePrefix').value = originalFileName + '_Part';
+      document.getElementById('sp_namePrefix').value = originalFileName;
       document.getElementById('sp_fileName').textContent = file.name;
 
       const buffer = await file.arrayBuffer();
@@ -25796,6 +26742,34 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
       return window.normalizePdfBytesForPortals ? window.normalizePdfBytesForPortals(spRaw) : spRaw;
     }
 
+    function formatPageRangeSuffix(pageList) {
+      if (!pageList || !pageList.length) return '';
+      const nums = [...new Set(pageList.map(p => Number(p.pageNum)).filter(n => !isNaN(n)))].sort((a, b) => a - b);
+      if (!nums.length) return '';
+      const parts = [];
+      let start = nums[0];
+      let prev = nums[0];
+      for (let i = 1; i < nums.length; i++) {
+        if (nums[i] === prev + 1) {
+          prev = nums[i];
+        } else {
+          parts.push(start === prev ? `${start}` : `${start}-${prev}`);
+          start = nums[i];
+          prev = nums[i];
+        }
+      }
+      parts.push(start === prev ? `${start}` : `${start}-${prev}`);
+      return parts.join(',');
+    }
+
+    function makeUniqueSplitFileName(prefix, pageList, usedCounts, fallbackIndex) {
+      const rangeSuffix = formatPageRangeSuffix(pageList);
+      const baseName = rangeSuffix ? `${prefix}_${rangeSuffix}` : `${prefix}_${fallbackIndex}`;
+      const seen = usedCounts.get(baseName) || 0;
+      usedCounts.set(baseName, seen + 1);
+      return seen === 0 ? `${baseName}.pdf` : `${baseName}_${seen + 1}.pdf`;
+    }
+
     async function sp_executeSplit() {
       const btn = document.getElementById('sp_splitBtn');
       const btnText = document.getElementById('sp_splitBtnText');
@@ -25809,7 +26783,8 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
         const activePages = pagesState.filter(p => !p.deleted);
         if (activePages.length === 0) throw new Error('Kam se kam 1 active page hona chahiye.');
 
-        const prefix = document.getElementById('sp_namePrefix').value.trim() || 'Split_Part';
+        const prefix = document.getElementById('sp_namePrefix').value.trim() || originalFileName || 'document';
+        const usedNameCounts = new Map();
         let pageGroups = [];
 
         if (currentMode === 'range') {
@@ -25874,7 +26849,7 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
             if (testBytes.byteLength > maxBytes && currentBatch.length > 0) {
               const finalBytes = await buildPdfFromPages(srcDoc, currentBatch);
               generatedFiles.push({
-                name: `${prefix}_${generatedFiles.length + 1}.pdf`,
+                name: makeUniqueSplitFileName(prefix, currentBatch, usedNameCounts, generatedFiles.length + 1),
                 blob: new Blob([finalBytes], { type: 'application/pdf' }),
                 pageCount: currentBatch.length
               });
@@ -25886,7 +26861,7 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
           if (currentBatch.length > 0) {
             const finalBytes = await buildPdfFromPages(srcDoc, currentBatch);
             generatedFiles.push({
-              name: `${prefix}_${generatedFiles.length + 1}.pdf`,
+              name: makeUniqueSplitFileName(prefix, currentBatch, usedNameCounts, generatedFiles.length + 1),
               blob: new Blob([finalBytes], { type: 'application/pdf' }),
               pageCount: currentBatch.length
             });
@@ -25897,9 +26872,7 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
           for (let i = 0; i < pageGroups.length; i++) {
             const grp = pageGroups[i];
             const bytes = await buildPdfFromPages(srcDoc, grp);
-            const fileName = pageGroups.length === 1
-              ? `${prefix}.pdf`
-              : `${prefix}_${i + 1}.pdf`;
+            const fileName = makeUniqueSplitFileName(prefix, grp, usedNameCounts, i + 1);
             generatedFiles.push({
               name: fileName,
               blob: new Blob([bytes], { type: 'application/pdf' }),
@@ -27504,7 +28477,7 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
         if (!targetPdfDoc) {
           outputPdf.setProducer("FileMaster B&W Converter");
           outputPdf.setCreator("FileMaster");
-          return await outputPdf.save({ useObjectStreams: true });
+          return await outputPdf.save({ useObjectStreams: false });
         }
         return null;
       }
@@ -27594,7 +28567,7 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
             }
 
             mergedPdf.setProducer("FileMaster B&W Converter");
-            const pdfBytes = await mergedPdf.save({ useObjectStreams: true });
+            const pdfBytes = await mergedPdf.save({ useObjectStreams: false });
             const outBlob = new Blob([pdfBytes], { type: "application/pdf" });
 
             convertedResults.push({
@@ -33171,7 +34144,35 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
       this.running = false;
     }
 
+    async ensureTesseractLoaded(onProgress) {
+      if (global.Tesseract) return;
+      if (onProgress) onProgress({ status: 'Loading OCR engine (Tesseract.js)...', pct: 1 });
+      await new Promise((resolve, reject) => {
+        const existing = document.querySelector('script[data-im-tesseract="1"]');
+        if (existing) {
+          if (global.Tesseract) return resolve();
+          existing.addEventListener('load', () => resolve(), { once: true });
+          existing.addEventListener('error', () => reject(new Error('Failed to load Tesseract.js')), { once: true });
+          return;
+        }
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+        script.async = true;
+        script.dataset.imTesseract = '1';
+        script.onload = () => resolve();
+        script.onerror = () => reject(new Error('Failed to load Tesseract.js'));
+        document.head.appendChild(script);
+      });
+    }
+
     async runPages({ viewerEngine, pageNumbers, lang = 'eng', onProgress, onPageComplete }) {
+      if (!global.Tesseract) {
+        try {
+          await this.ensureTesseractLoaded(onProgress);
+        } catch (err) {
+          throw new Error('Tesseract.js failed to load. Check internet connectivity to download OCR language models.');
+        }
+      }
       if (!global.Tesseract) {
         throw new Error('Tesseract.js failed to load. Check internet connectivity to download OCR language models.');
       }
@@ -35286,7 +36287,7 @@ html[data-theme="dark"] #idCardGenView .btn-sm.success {
     // original /Outlines and its PDFPageLeaf references remain completely intact!
 
     report('Serializing final PDF bytes...', 94);
-    const outBytes = await pdfDoc.save({ useObjectStreams: true });
+    const outBytes = await pdfDoc.save({ useObjectStreams: false });
     report('Done!', 100);
     return {
       bytes: outBytes,
@@ -38553,12 +39554,11 @@ function decodeStreamText(streamObj) {
 
 function encodeStreamText(pdfDoc, originalStream, newContentStr) {
   const rawBytes = new TextEncoder().encode(newContentStr);
-  const compressed = deflate(rawBytes);
   const dict = originalStream.dict.clone(pdfDoc.context);
-  dict.set(PDFName.of('Filter'), PDFName.of('FlateDecode'));
-  dict.set(PDFName.of('Length'), pdfDoc.context.obj(compressed.length));
+  dict.delete(PDFName.of('Filter'));
   dict.delete(PDFName.of('DecodeParms'));
-  return PDFRawStream.of(dict, compressed);
+  dict.set(PDFName.of('Length'), pdfDoc.context.obj(rawBytes.length));
+  return PDFRawStream.of(dict, rawBytes);
 }
 
 /**
@@ -41402,7 +42402,61 @@ window.wmkOnTabActivated = () => {
           </div>
         </div>
 
-        <span class="section-label">3. Sheet &amp; Card Dimensions</span>
+        <span class="section-label">3. Adjust Selected File (Zoom / Position / Crop)</span>
+        <div class="setting-card" id="idAdjustCard">
+          <div class="form-row-2">
+            <button type="button" class="pill-choice active" id="idAdjustTabFront" onclick="idSelectAdjustSide('front')"><span class="id-side-dot" id="idFrontStatusDot"></span>Front Side</button>
+            <button type="button" class="pill-choice" id="idAdjustTabBack" onclick="idSelectAdjustSide('back')"><span class="id-side-dot" id="idBackStatusDot"></span>Back Side</button>
+          </div>
+          <div id="idAdjustEmptyHint" style="font-size:11.5px;color:var(--text-secondary);background:var(--white);border:1px dashed var(--border);border-radius:8px;padding:8px 10px;text-align:center;">
+            Click the <strong>Front</strong> or <strong>Back</strong> card shape on the sheet (or upload above) to adjust Zoom, Left/Right, and Crop.
+          </div>
+
+          <div class="id-adjust-row">
+            <div class="id-adjust-head">
+              <span>Zoom In / Out</span>
+              <span class="id-adjust-val" id="idZoomVal">100%</span>
+            </div>
+            <div class="id-slider-bar">
+              <button type="button" class="id-nudge-btn" id="idZoomOutBtn" title="Zoom Out" onclick="idNudgeAdjust('zoom', -0.1)">−</button>
+              <input type="range" class="id-adjust-slider" id="idZoomSlider" min="0.25" max="4" step="0.05" value="1" oninput="idSetAdjust('zoom', this.value)">
+              <button type="button" class="id-nudge-btn" id="idZoomInBtn" title="Zoom In" onclick="idNudgeAdjust('zoom', 0.1)">+</button>
+            </div>
+          </div>
+
+          <div class="id-adjust-row">
+            <div class="id-adjust-head">
+              <span>Left / Right Position</span>
+              <span class="id-adjust-val" id="idPanXVal">0%</span>
+            </div>
+            <div class="id-slider-bar">
+              <button type="button" class="id-nudge-btn" id="idPanLeftBtn" title="Move Left" onclick="idNudgeAdjust('panX', -5)">◀</button>
+              <input type="range" class="id-adjust-slider" id="idPanXSlider" min="-100" max="100" step="1" value="0" oninput="idSetAdjust('panX', this.value)">
+              <button type="button" class="id-nudge-btn" id="idPanRightBtn" title="Move Right" onclick="idNudgeAdjust('panX', 5)">▶</button>
+            </div>
+          </div>
+
+          <div class="id-adjust-row">
+            <div class="id-adjust-head">
+              <span>Up / Down Position</span>
+              <span class="id-adjust-val" id="idPanYVal">0%</span>
+            </div>
+            <div class="id-slider-bar">
+              <button type="button" class="id-nudge-btn" id="idPanUpBtn" title="Move Up" onclick="idNudgeAdjust('panY', -5)">▲</button>
+              <input type="range" class="id-adjust-slider" id="idPanYSlider" min="-100" max="100" step="1" value="0" oninput="idSetAdjust('panY', this.value)">
+              <button type="button" class="id-nudge-btn" id="idPanDownBtn" title="Move Down" onclick="idNudgeAdjust('panY', 5)">▼</button>
+            </div>
+          </div>
+
+          <div class="form-row-3">
+            <button type="button" class="btn-sm primary" id="idCropBtn" onclick="idOpenCropModal()"><i data-lucide="crop"></i>Crop</button>
+            <button type="button" class="btn-sm" id="idReplaceBtn" onclick="idReplaceActiveSide()"><i data-lucide="upload"></i>Replace</button>
+            <button type="button" class="btn-sm danger" id="idResetAdjustBtn" onclick="idResetAdjust()"><i data-lucide="rotate-ccw"></i>Reset</button>
+          </div>
+          <button type="button" class="btn-sm hidden" id="idRestoreOrigBtn" style="width:100%;" onclick="idRestoreOriginalCrop()"><i data-lucide="undo-2"></i>Restore Uncropped Original</button>
+        </div>
+
+        <span class="section-label">4. Sheet &amp; Card Dimensions</span>
         <div class="setting-card">
           <div class="form-row-2">
             <div>
@@ -41467,7 +42521,7 @@ window.wmkOnTabActivated = () => {
             <label class="check-row"><input type="checkbox" id="idShowBorder" checked onchange="idRenderCanvas()"> Card Border</label>
             <label class="check-row"><input type="checkbox" id="idShowCutMarks" checked onchange="idRenderCanvas()"> Cut Marks</label>
           </div>
-          <p style="margin:0;font-size:11px;color:var(--text-secondary);">Tip: Drag any card directly on the A4 sheet to reposition it freely.</p>
+          <p style="margin:0;font-size:11px;color:var(--text-secondary);">Tip: Click an empty card shape on the sheet to upload. Click a loaded card to adjust, double-click to replace, or drag to reposition.</p>
         </div>
       </div>
 
@@ -41477,6 +42531,32 @@ window.wmkOnTabActivated = () => {
         </button>
       </div>
     </aside>
+
+    <!-- ID Card Image Crop Modal -->
+    <div class="id-crop-modal" id="idCropModal" onclick="if(event.target===this) idCloseCropModal()">
+      <div class="id-crop-card" role="dialog" aria-modal="true" aria-labelledby="idCropModalTitle">
+        <div class="id-crop-header">
+          <h3 id="idCropModalTitle">Crop ID Card Image</h3>
+          <button type="button" class="btn-sm" onclick="idCloseCropModal()">✕ Close</button>
+        </div>
+        <div class="id-crop-stage">
+          <img id="idCropTargetImg" alt="Crop target">
+        </div>
+        <div class="id-crop-toolbar">
+          <div class="id-crop-group">
+            <button type="button" class="btn-sm" onclick="idCropRotate(-90)" title="Rotate Left">↺ Rotate -90°</button>
+            <button type="button" class="btn-sm" onclick="idCropRotate(90)" title="Rotate Right">↻ Rotate +90°</button>
+            <button type="button" class="btn-sm" onclick="idCropSetAspect(NaN)">Free</button>
+            <button type="button" class="btn-sm" onclick="idCropSetAspect(85.6/54.0)">ID Ratio</button>
+            <button type="button" class="btn-sm" onclick="idCropResetBox()">Reset Box</button>
+          </div>
+          <div class="id-crop-group">
+            <button type="button" class="btn-sm" onclick="idCloseCropModal()">Cancel</button>
+            <button type="button" class="btn-sm primary" onclick="idApplyCrop()">✓ Apply Crop</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
 
   <!-- ===================================================================== -->
@@ -42104,6 +43184,13 @@ window.wmkOnTabActivated = () => {
             <label for="idg_qrText">Custom QR Text / Verification Link</label>
             <input type="text" class="ctrl-input" id="idg_qrText" placeholder="https://example.com/verify/BIW-084" oninput="idgRefreshView()">
           </div>
+          <div class="idg-qr-preview-box" id="idg_qrPreviewWrap">
+            <div class="idg-qr-preview-head">
+              <span>QR Encoded Details Preview</span>
+              <button type="button" class="btn-sm" style="height:22px;padding:0 8px;font-size:10.5px;" onclick="idgCopyQrPayload()">Copy</button>
+            </div>
+            <pre class="idg-qr-preview-pre" id="idg_qrPreviewText"></pre>
+          </div>
           <div class="idg-form-group">
             <label for="idg_backTerms">Back Side Terms &amp; Conditions</label>
             <textarea class="ctrl-input" id="idg_backTerms" rows="3" oninput="idgRefreshView()">• This card is the property of the issuing organization and must be carried on duty.
@@ -42289,7 +43376,7 @@ window.wmkOnTabActivated = () => {
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon">R</div>
-      <span>ProResume &amp; CV Studio</span>
+      <span>Resume &amp; CV Studio</span>
       <span class="brand-badge">20 1-Page + 10 2-Page CV</span>
     </div>
 
@@ -42305,7 +43392,7 @@ window.wmkOnTabActivated = () => {
       <div class="btn-group">
         <span class="btn-group-label">File</span>
         <button class="btn" onclick="rb_exportJSON()" title="Download JSON backup">Export</button>
-        <button class="btn" onclick="document.getElementById('json-import').click()" title="Restore JSON backup">Import</button>
+        <button class="btn" onclick="document.getElementById('rb_json-import').click()" title="Restore JSON backup">Import</button>
         <input type="file" id="rb_json-import" accept=".json" style="display:none" onchange="rb_importJSON(event)" />
         <button class="btn btn-reset" onclick="rb_clearAllData()" title="Clear all fields">Reset</button>
       </div>
@@ -42324,17 +43411,37 @@ window.wmkOnTabActivated = () => {
   <!-- Workspace -->
   <div class="workspace">
 
+    <!-- LEFT SIDEBAR NAVIGATION -->
+    <nav class="editor-nav" aria-label="Resume Editor Sections">
+      <div class="editor-nav-title">Sections</div>
+      <button type="button" class="nav-tab active" onclick="rb_switchTab('templates', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Templates (30)</span>
+      </button>
+      <button type="button" class="nav-tab" onclick="rb_switchTab('personal', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>Personal &amp; Photo</span>
+      </button>
+      <button type="button" class="nav-tab" onclick="rb_switchTab('experience', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        <span>Experience</span>
+      </button>
+      <button type="button" class="nav-tab" onclick="rb_switchTab('education', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>
+        <span>Education &amp; Projects</span>
+      </button>
+      <button type="button" class="nav-tab" onclick="rb_switchTab('skills', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9 12 2"/></svg>
+        <span>Skills &amp; CV</span>
+      </button>
+      <button type="button" class="nav-tab" onclick="rb_switchTab('layout', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <span>Style &amp; Order</span>
+      </button>
+    </nav>
+
     <!-- LEFT EDITOR -->
     <aside class="editor-pane">
-      <nav class="editor-nav">
-        <button class="nav-tab active" onclick="rb_switchTab('templates', this)">Templates (30)</button>
-        <button class="nav-tab" onclick="rb_switchTab('personal', this)">Personal &amp; Photo</button>
-        <button class="nav-tab" onclick="rb_switchTab('experience', this)">Experience</button>
-        <button class="nav-tab" onclick="rb_switchTab('education', this)">Education &amp; Projects</button>
-        <button class="nav-tab" onclick="rb_switchTab('skills', this)">Skills &amp; CV</button>
-        <button class="nav-tab" onclick="rb_switchTab('layout', this)">Style &amp; Order</button>
-      </nav>
-
       <div class="completeness-bar">
         <span style="font-weight:600; color:#334155;">Profile Strength:</span>
         <div class="progress-track"><div class="progress-fill" id="rb_strength-fill"></div></div>
@@ -42622,6 +43729,7 @@ window.wmkOnTabActivated = () => {
       else if (targetTool === 'headerfooter') await hfHandleFile(files[0]);
       else if (targetTool === 'forms') await frmHandleFile(files[0]);
     }
+    window.fm8RouteIncomingFiles = fm8RouteIncomingFiles;
 
     let fm8DragCounter = 0;
     window.addEventListener('dragenter', (e) => {
@@ -43412,37 +44520,46 @@ window.wmkOnTabActivated = () => {
       } else {
         const pdfDoc = await PDFLib.PDFDocument.load(cropState.pdfBytes);
         const pages = pdfDoc.getPages();
-        const scope = document.getElementById('cropPdfScope').value;
-        const activeItem = cropState.items[cropState.activeIdx];
-        const activeImg = await fm8LoadImage(activeItem.dataUrl);
-        const selectedSet = fm8ParsePageRange(document.getElementById('cropSelectedPagesInput').value, pages.length);
-
-        for (let i = 0; i < pages.length; i++) {
-          const page = pages[i];
-          const it = cropState.items[i];
-          let d = it.cropData;
-          let refW = activeImg.width, refH = activeImg.height;
-
-          if (scope === 'all') d = activeItem.cropData;
-          else if (scope === 'selected') {
-            if (!selectedSet.has(i + 1)) continue;
-            d = activeItem.cropData;
-          } else {
-            if (!d) continue;
-            const pImg = await fm8LoadImage(it.dataUrl);
-            refW = pImg.width; refH = pImg.height;
+          const activeItem = cropState.items[cropState.activeIdx];
+          if (!activeItem) return fm8ShowToast('Please upload a file first.', 'error');
+          const scope = document.getElementById('cropPdfScope').value;
+          const hasAnyCrop = scope === 'individual'
+            ? cropState.items.some(it => !!it.cropData)
+            : !!activeItem.cropData;
+          if (!hasAnyCrop) {
+            return fm8ShowToast('Please select a crop area first before exporting.', 'error');
           }
-          if (!d) continue;
+          const activeImg = await fm8LoadImage(activeItem.dataUrl);
+          const selectedSet = fm8ParsePageRange(document.getElementById('cropSelectedPagesInput').value, pages.length);
 
-          const { width, height } = page.getSize();
-          const pdfX = (d.x / refW) * width;
-          const pdfW = (d.width / refW) * width;
-          const pdfH = (d.height / refH) * height;
-          const pdfY = height - ((d.y / refH) * height) - pdfH;
+          for (let i = 0; i < pages.length; i++) {
+            const page = pages[i];
+            const it = cropState.items[i];
+            let d = it.cropData;
+            let refW = activeImg.width, refH = activeImg.height;
 
-          page.setCropBox(pdfX, pdfY, pdfW, pdfH);
-          page.setMediaBox(pdfX, pdfY, pdfW, pdfH);
-        }
+            if (scope === 'all') d = activeItem.cropData;
+            else if (scope === 'selected') {
+              if (!selectedSet.has(i + 1)) continue;
+              d = activeItem.cropData;
+            } else {
+              if (!d) continue;
+              const pImg = await fm8LoadImage(it.dataUrl);
+              refW = pImg.width; refH = pImg.height;
+            }
+            if (!d) continue;
+
+            const mb = page.getMediaBox();
+            const width = mb.width;
+            const height = mb.height;
+            const pdfX = mb.x + (d.x / refW) * width;
+            const pdfW = Math.max(10, (d.width / refW) * width);
+            const pdfH = Math.max(10, (d.height / refH) * height);
+            const pdfY = mb.y + height - ((d.y / refH) * height) - pdfH;
+
+            page.setCropBox(pdfX, pdfY, pdfW, pdfH);
+            page.setMediaBox(pdfX, pdfY, pdfW, pdfH);
+          }
 
         const outBytes = await pdfDoc.save();
         const blob = new Blob([outBytes], { type: 'application/pdf' });
@@ -43463,8 +44580,222 @@ window.wmkOnTabActivated = () => {
       sheetAlign: 'top-left',
       pairLayout: 'side',
       dragIdx: -1,
-      dragOffset: { x: 0, y: 0 }
+      dragOffset: { x: 0, y: 0 },
+      dragMoved: false,
+      dragStartClient: { x: 0, y: 0 },
+      selectedCardIdx: 0,
+      selectedSide: 'front',
+      cropper: null,
+      cropSide: null,
+      adjust: {
+        front: { zoom: 1, panX: 0, panY: 0, origImg: null, origDataUrl: null, isCropped: false },
+        back:  { zoom: 1, panX: 0, panY: 0, origImg: null, origDataUrl: null, isCropped: false }
+      }
     };
+
+    function idGetSideImg(side) {
+      return side === 'front' ? idState.frontImg : idState.backImg;
+    }
+
+    function idSetSideImg(side, img) {
+      if (side === 'front') idState.frontImg = img;
+      else idState.backImg = img;
+    }
+
+    function idSyncAdjustUI() {
+      const side = idState.selectedSide || 'front';
+      const adj = idState.adjust[side];
+      const img = idGetSideImg(side);
+      const hasImg = !!img;
+
+      const tabF = document.getElementById('idAdjustTabFront');
+      const tabB = document.getElementById('idAdjustTabBack');
+      if (tabF) tabF.classList.toggle('active', side === 'front');
+      if (tabB) tabB.classList.toggle('active', side === 'back');
+
+      const dotF = document.getElementById('idFrontStatusDot');
+      const dotB = document.getElementById('idBackStatusDot');
+      if (dotF) dotF.classList.toggle('loaded', !!idState.frontImg);
+      if (dotB) dotB.classList.toggle('loaded', !!idState.backImg);
+
+      const hint = document.getElementById('idAdjustEmptyHint');
+      if (hint) hint.classList.toggle('hidden', hasImg);
+
+      const zoomSlider = document.getElementById('idZoomSlider');
+      const panXSlider = document.getElementById('idPanXSlider');
+      const panYSlider = document.getElementById('idPanYSlider');
+      const zoomVal = document.getElementById('idZoomVal');
+      const panXVal = document.getElementById('idPanXVal');
+      const panYVal = document.getElementById('idPanYVal');
+
+      if (zoomSlider) { zoomSlider.value = adj.zoom; zoomSlider.disabled = !hasImg; }
+      if (panXSlider) { panXSlider.value = adj.panX; panXSlider.disabled = !hasImg; }
+      if (panYSlider) { panYSlider.value = adj.panY; panYSlider.disabled = !hasImg; }
+      if (zoomVal) zoomVal.textContent = `${Math.round(adj.zoom * 100)}%`;
+      if (panXVal) panXVal.textContent = `${adj.panX > 0 ? '+' : ''}${Math.round(adj.panX)}%`;
+      if (panYVal) panYVal.textContent = `${adj.panY > 0 ? '+' : ''}${Math.round(adj.panY)}%`;
+
+      ['idZoomOutBtn', 'idZoomInBtn', 'idPanLeftBtn', 'idPanRightBtn', 'idPanUpBtn', 'idPanDownBtn', 'idCropBtn', 'idResetAdjustBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = !hasImg;
+      });
+      const restoreBtn = document.getElementById('idRestoreOrigBtn');
+      if (restoreBtn) restoreBtn.classList.toggle('hidden', !(hasImg && adj.isCropped));
+    }
+
+    function idSelectAdjustSide(side) {
+      idState.selectedSide = side;
+      const idx = idState.cards.findIndex(c => c.side === side);
+      if (idx >= 0) idState.selectedCardIdx = idx;
+      idSyncAdjustUI();
+      idRenderCanvas();
+    }
+
+    function idSetAdjust(prop, val) {
+      const side = idState.selectedSide || 'front';
+      if (!idGetSideImg(side)) return;
+      const adj = idState.adjust[side];
+      const num = Number(val);
+      if (isNaN(num)) return;
+      if (prop === 'zoom') adj.zoom = Math.min(4, Math.max(0.25, +num.toFixed(2)));
+      else if (prop === 'panX') adj.panX = Math.min(100, Math.max(-100, Math.round(num)));
+      else if (prop === 'panY') adj.panY = Math.min(100, Math.max(-100, Math.round(num)));
+      idSyncAdjustUI();
+      idRenderCanvas();
+    }
+
+    function idNudgeAdjust(prop, delta) {
+      const side = idState.selectedSide || 'front';
+      if (!idGetSideImg(side)) return;
+      const cur = idState.adjust[side][prop];
+      idSetAdjust(prop, cur + delta);
+    }
+
+    function idResetAdjust() {
+      const side = idState.selectedSide || 'front';
+      const adj = idState.adjust[side];
+      adj.zoom = 1;
+      adj.panX = 0;
+      adj.panY = 0;
+      idSyncAdjustUI();
+      idRenderCanvas();
+      fm8ShowToast(`Reset zoom & position for ${side.toUpperCase()}.`, 'info');
+    }
+
+    function idReplaceActiveSide() {
+      const side = idState.selectedSide || 'front';
+      const inp = document.getElementById(side === 'front' ? 'idFrontInput' : 'idBackInput');
+      if (inp) inp.click();
+    }
+
+    function idOpenCropModal() {
+      const side = idState.selectedSide || 'front';
+      const adj = idState.adjust[side];
+      if (!adj.origDataUrl) {
+        fm8ShowToast(`Please upload ${side.toUpperCase()} ID first.`, 'error');
+        return;
+      }
+      if (typeof Cropper === 'undefined') {
+        fm8ShowToast('Cropper library is not loaded yet.', 'error');
+        return;
+      }
+      idState.cropSide = side;
+      const modal = document.getElementById('idCropModal');
+      const title = document.getElementById('idCropModalTitle');
+      const imgEl = document.getElementById('idCropTargetImg');
+      if (title) title.textContent = `Crop ${side.toUpperCase()} ID Card`;
+      if (idState.cropper) {
+        idState.cropper.destroy();
+        idState.cropper = null;
+      }
+      imgEl.onload = () => {
+        if (idState.cropper) idState.cropper.destroy();
+        idState.cropper = new Cropper(imgEl, {
+          viewMode: 1,
+          dragMode: 'move',
+          autoCropArea: 0.92,
+          restore: false,
+          guides: true,
+          center: true,
+          highlight: false,
+          cropBoxMovable: true,
+          cropBoxResizable: true,
+          toggleDragModeOnDblclick: false,
+          background: false
+        });
+      };
+      imgEl.src = adj.origDataUrl;
+      modal.classList.add('open');
+    }
+
+    function idCloseCropModal() {
+      const modal = document.getElementById('idCropModal');
+      if (modal) modal.classList.remove('open');
+      if (idState.cropper) {
+        idState.cropper.destroy();
+        idState.cropper = null;
+      }
+      idState.cropSide = null;
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('idCropModal');
+        if (modal && modal.classList.contains('open')) idCloseCropModal();
+      }
+    });
+
+    function idCropRotate(deg) {
+      if (idState.cropper) idState.cropper.rotate(deg);
+    }
+
+    function idCropSetAspect(ratio) {
+      if (idState.cropper) idState.cropper.setAspectRatio(ratio);
+    }
+
+    function idCropResetBox() {
+      if (idState.cropper) idState.cropper.reset();
+    }
+
+    async function idApplyCrop() {
+      if (!idState.cropper || !idState.cropSide) return;
+      const side = idState.cropSide;
+      const croppedCanvas = idState.cropper.getCroppedCanvas({
+        maxWidth: 2800,
+        maxHeight: 2800,
+        imageSmoothingEnabled: true,
+        imageSmoothingQuality: 'high',
+        fillColor: '#FFFFFF'
+      });
+      if (!croppedCanvas) {
+        fm8ShowToast('Could not crop image. Try again.', 'error');
+        return;
+      }
+      const dataUrl = croppedCanvas.toDataURL('image/png');
+      const croppedImg = await fm8LoadImage(dataUrl);
+      idSetSideImg(side, croppedImg);
+      idState.adjust[side].isCropped = true;
+      idState.adjust[side].panX = 0;
+      idState.adjust[side].panY = 0;
+      idState.adjust[side].zoom = 1;
+      idCloseCropModal();
+      idSyncAdjustUI();
+      idRenderCanvas();
+      fm8ShowToast(`${side.toUpperCase()} ID cropped successfully!`, 'success');
+    }
+
+    function idRestoreOriginalCrop() {
+      const side = idState.selectedSide || 'front';
+      const adj = idState.adjust[side];
+      if (!adj.origImg) return;
+      idSetSideImg(side, adj.origImg);
+      adj.isCropped = false;
+      adj.zoom = 1;
+      adj.panX = 0;
+      adj.panY = 0;
+      idSyncAdjustUI();
+      idRenderCanvas();
+      fm8ShowToast(`Restored original ${side.toUpperCase()} ID image.`, 'info');
+    }
 
     async function idLoadSide(side, file) {
       if (!file) return;
@@ -43482,15 +44813,30 @@ window.wmkOnTabActivated = () => {
         dataUrl = await fm8ReadDataURL(file);
       }
       const img = await fm8LoadImage(dataUrl);
+      idSetSideImg(side, img);
+      idState.adjust[side] = {
+        zoom: 1,
+        panX: 0,
+        panY: 0,
+        origImg: img,
+        origDataUrl: dataUrl,
+        isCropped: false
+      };
+      idState.selectedSide = side;
       if (side === 'front') {
-        idState.frontImg = img;
         const lbl = document.getElementById('idFrontDropLabel');
         if (lbl) lbl.textContent = 'Front Loaded: ' + file.name;
+        const inp = document.getElementById('idFrontInput');
+        if (inp) inp.value = '';
       } else {
-        idState.backImg = img;
         const lbl = document.getElementById('idBackDropLabel');
         if (lbl) lbl.textContent = 'Back Loaded: ' + file.name;
+        const inp = document.getElementById('idBackInput');
+        if (inp) inp.value = '';
       }
+      const matchIdx = idState.cards.findIndex(c => c.side === side);
+      if (matchIdx >= 0) idState.selectedCardIdx = matchIdx;
+      idSyncAdjustUI();
       if (!idState.cards.length) idRebuildLayout();
       else idRenderCanvas();
       fm8ShowToast(`ID ${side.toUpperCase()} loaded!`, 'success');
@@ -43594,6 +44940,12 @@ window.wmkOnTabActivated = () => {
     function idResetAutoGrid() { idRebuildLayout(); }
     function idClearAll() {
       idState.frontImg = null; idState.backImg = null; idState.cards = [];
+      idState.selectedCardIdx = 0;
+      idState.selectedSide = 'front';
+      idState.adjust = {
+        front: { zoom: 1, panX: 0, panY: 0, origImg: null, origDataUrl: null, isCropped: false },
+        back:  { zoom: 1, panX: 0, panY: 0, origImg: null, origDataUrl: null, isCropped: false }
+      };
       document.getElementById('idFrontInput').value = '';
       document.getElementById('idBackInput').value = '';
       const fl = document.getElementById('idFrontDropLabel');
@@ -43601,10 +44953,11 @@ window.wmkOnTabActivated = () => {
       if (fl) fl.textContent = 'Drop or Click: Front Side ID (JPG / PNG / PDF)';
       if (bl) bl.textContent = 'Drop or Click: Back Side ID (JPG / PNG / PDF)';
       document.getElementById('idResultBanner').classList.add('hidden');
+      idSyncAdjustUI();
       idRebuildLayout();
     }
 
-    function idDrawSheetToCanvas(canvas, dpiScale) {
+    function idDrawSheetToCanvas(canvas, dpiScale, isPreview = true) {
       const sheet = idGetSheetMm();
       canvas.width = Math.round(sheet.w * dpiScale);
       canvas.height = Math.round(sheet.h * dpiScale);
@@ -43618,12 +44971,13 @@ window.wmkOnTabActivated = () => {
 
       if (!idState.cards.length) idRebuildLayout();
 
-      idState.cards.forEach(card => {
+      idState.cards.forEach((card, idx) => {
         const x = card.xMm * dpiScale;
         const y = card.yMm * dpiScale;
         const w = card.wMm * dpiScale;
         const h = card.hMm * dpiScale;
-        const img = card.side === 'front' ? idState.frontImg : idState.backImg;
+        const img = idGetSideImg(card.side);
+        const adj = idState.adjust[card.side] || { zoom: 1, panX: 0, panY: 0 };
 
         ctx.save();
         ctx.beginPath();
@@ -43633,20 +44987,54 @@ window.wmkOnTabActivated = () => {
         if (img) {
           const ir = img.width / img.height;
           const br = w / h;
-          let dw = w, dh = h, dx = x, dy = y;
+          let baseW = w, baseH = h;
           if ((fit === 'contain' && ir > br) || (fit === 'cover' && ir < br)) {
-            dh = w / ir; dy = y + (h - dh) / 2;
+            baseH = w / ir;
           } else {
-            dw = h * ir; dx = x + (w - dw) / 2;
+            baseW = h * ir;
           }
+          const dw = baseW * adj.zoom;
+          const dh = baseH * adj.zoom;
+          const dx = x + (w - dw) / 2 + (adj.panX / 100) * w;
+          const dy = y + (h - dh) / 2 + (adj.panY / 100) * h;
           ctx.drawImage(img, dx, dy, dw, dh);
-        } else {
-          ctx.fillStyle = '#F8FAFC';
+        } else if (isPreview) {
+          const s = dpiScale / 3.78;
+          ctx.fillStyle = '#F8FAFF';
           ctx.fillRect(x, y, w, h);
-          ctx.fillStyle = '#94A3B8';
-          ctx.font = `bold ${Math.round(13 * (dpiScale / 3.78))}px Inter, sans-serif`;
-          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText(`ID ${card.side.toUpperCase()}`, x + w / 2, y + h / 2);
+          // Subtle inner dashed frame hinting click-to-upload
+          ctx.save();
+          ctx.strokeStyle = '#93C5FD';
+          ctx.lineWidth = Math.max(1, 1.5 * s);
+          ctx.setLineDash([5 * s, 4 * s]);
+          ctx.strokeRect(x + 7 * s, y + 7 * s, w - 14 * s, h - 14 * s);
+          ctx.restore();
+          // Upload arrow icon
+          const cx = x + w / 2;
+          const cy = y + h / 2 - 14 * s;
+          ctx.strokeStyle = '#2563EB';
+          ctx.lineWidth = Math.max(1.5, 2 * s);
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(cx, cy + 9 * s);
+          ctx.lineTo(cx, cy - 7 * s);
+          ctx.moveTo(cx - 6 * s, cy - 1 * s);
+          ctx.lineTo(cx, cy - 7 * s);
+          ctx.lineTo(cx + 6 * s, cy - 1 * s);
+          ctx.moveTo(cx - 10 * s, cy + 12 * s);
+          ctx.lineTo(cx + 10 * s, cy + 12 * s);
+          ctx.stroke();
+
+          ctx.fillStyle = '#1E3A8A';
+          ctx.font = `bold ${Math.round(12.5 * s)}px Inter, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(`ID ${card.side.toUpperCase()}`, cx, y + h / 2 + 12 * s);
+
+          ctx.fillStyle = '#3B82F6';
+          ctx.font = `600 ${Math.round(10.5 * s)}px Inter, sans-serif`;
+          ctx.fillText('Click to Upload File', cx, y + h / 2 + 28 * s);
         }
         ctx.restore();
 
@@ -43654,6 +45042,14 @@ window.wmkOnTabActivated = () => {
           ctx.strokeStyle = '#334155';
           ctx.lineWidth = Math.max(1, 0.35 * dpiScale);
           ctx.strokeRect(x, y, w, h);
+        }
+
+        if (isPreview && idx === idState.selectedCardIdx && card.side === idState.selectedSide) {
+          ctx.save();
+          ctx.strokeStyle = '#2563EB';
+          ctx.lineWidth = Math.max(2, 0.65 * dpiScale);
+          ctx.strokeRect(x, y, w, h);
+          ctx.restore();
         }
 
         if (cutMarksOn) {
@@ -43676,7 +45072,7 @@ window.wmkOnTabActivated = () => {
 
     function idRenderCanvas() {
       const c = document.getElementById('idSheetCanvas');
-      if (c) idDrawSheetToCanvas(c, 3.78);
+      if (c) idDrawSheetToCanvas(c, 3.78, true);
     }
     window.idRenderCanvas = idRenderCanvas;
 
@@ -43691,32 +45087,89 @@ window.wmkOnTabActivated = () => {
           yMm: ((e.clientY - rect.top) / rect.height) * sheet.h
         };
       };
-      c.addEventListener('mousedown', (e) => {
-        const p = toMm(e);
+      const hitTestCard = (p) => {
         for (let i = idState.cards.length - 1; i >= 0; i--) {
           const cd = idState.cards[i];
           if (p.xMm >= cd.xMm && p.xMm <= cd.xMm + cd.wMm && p.yMm >= cd.yMm && p.yMm <= cd.yMm + cd.hMm) {
-            idState.dragIdx = i;
-            idState.dragOffset = { x: p.xMm - cd.xMm, y: p.yMm - cd.yMm };
-            break;
+            return i;
           }
+        }
+        return -1;
+      };
+      c.addEventListener('mousedown', (e) => {
+        const p = toMm(e);
+        const hit = hitTestCard(p);
+        idState.dragMoved = false;
+        idState.dragStartClient = { x: e.clientX, y: e.clientY };
+        if (hit >= 0) {
+          const cd = idState.cards[hit];
+          idState.dragIdx = hit;
+          idState.dragOffset = { x: p.xMm - cd.xMm, y: p.yMm - cd.yMm };
+        } else {
+          idState.dragIdx = -1;
+        }
+      });
+      c.addEventListener('mousemove', (e) => {
+        if (idState.dragIdx >= 0) return;
+        const hit = hitTestCard(toMm(e));
+        if (hit >= 0) {
+          const hasImg = !!idGetSideImg(idState.cards[hit].side);
+          c.style.cursor = hasImg ? 'grab' : 'pointer';
+        } else {
+          c.style.cursor = 'default';
         }
       });
       window.addEventListener('mousemove', (e) => {
         if (idState.dragIdx < 0) return;
+        const dx = e.clientX - idState.dragStartClient.x;
+        const dy = e.clientY - idState.dragStartClient.y;
+        if (!idState.dragMoved && Math.hypot(dx, dy) < 5) return;
+        idState.dragMoved = true;
+        c.style.cursor = 'grabbing';
         const p = toMm(e);
         const cd = idState.cards[idState.dragIdx];
         cd.xMm = Math.max(0, p.xMm - idState.dragOffset.x);
         cd.yMm = Math.max(0, p.yMm - idState.dragOffset.y);
         idRenderCanvas();
       });
-      window.addEventListener('mouseup', () => { idState.dragIdx = -1; });
+      window.addEventListener('mouseup', () => {
+        if (idState.dragIdx >= 0) {
+          const idx = idState.dragIdx;
+          const wasClick = !idState.dragMoved;
+          const cd = idState.cards[idx];
+          idState.dragIdx = -1;
+          c.style.cursor = cd && idGetSideImg(cd.side) ? 'grab' : 'pointer';
+          if (wasClick && cd) {
+            idState.selectedCardIdx = idx;
+            idState.selectedSide = cd.side;
+            idSyncAdjustUI();
+            idRenderCanvas();
+            if (!idGetSideImg(cd.side)) {
+              const inp = document.getElementById(cd.side === 'front' ? 'idFrontInput' : 'idBackInput');
+              if (inp) inp.click();
+            }
+          }
+        }
+      });
+      c.addEventListener('dblclick', (e) => {
+        const hit = hitTestCard(toMm(e));
+        if (hit >= 0) {
+          const cd = idState.cards[hit];
+          idState.selectedCardIdx = hit;
+          idState.selectedSide = cd.side;
+          idSyncAdjustUI();
+          idRenderCanvas();
+          const inp = document.getElementById(cd.side === 'front' ? 'idFrontInput' : 'idBackInput');
+          if (inp) inp.click();
+        }
+      });
+      idSyncAdjustUI();
     })();
 
     async function idExportSheet() {
       const fmt = document.getElementById('idExportFormat').value;
       const hiRes = document.createElement('canvas');
-      idDrawSheetToCanvas(hiRes, 11.81);
+      idDrawSheetToCanvas(hiRes, 11.81, false);
 
       if (fmt === 'pdf') {
         const orient = document.getElementById('idOrientation').value === 'portrait' ? 'p' : 'l';
@@ -44145,16 +45598,23 @@ window.wmkOnTabActivated = () => {
             const page = await pdf.getPage(p);
             const origVp = page.getViewport({ scale: 1.0 });
             const renderVp = page.getViewport({ scale: 2.0 });
+            const pxW = Math.max(1, Math.round(renderVp.width));
+            const pxH = Math.max(1, Math.round(renderVp.height));
             const c = document.createElement('canvas');
-            c.width = renderVp.width; c.height = renderVp.height;
-            await page.render({ canvasContext: c.getContext('2d'), viewport: renderVp }).promise;
-            const jpgBytes = await new Promise(r => c.toBlob(b => b.arrayBuffer().then(r), 'image/jpeg', 0.92));
+            c.width = pxW; c.height = pxH;
+            const ctx = c.getContext('2d', { alpha: false });
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, pxW, pxH);
+            await page.render({ canvasContext: ctx, viewport: renderVp }).promise;
+            const jpgBytes = await new Promise((resolve, reject) => c.toBlob(b => b ? b.arrayBuffer().then(resolve) : reject(new Error('Canvas encoding failed')), 'image/jpeg', 0.92));
             pageImages.push({
               wPt: origVp.width, hPt: origVp.height,
-              pxW: renderVp.width, pxH: renderVp.height,
+              pxW, pxH,
               jpg: new Uint8Array(jpgBytes)
             });
+            page.cleanup();
           }
+          await pdf.destroy();
 
           const sec = encryptPdfStandard128(p1, perms);
           const chunks = [];
@@ -44246,15 +45706,22 @@ window.wmkOnTabActivated = () => {
           for (let p = 1; p <= pdf.numPages; p++) {
             const page = await pdf.getPage(p);
             const vp = page.getViewport({ scale: 2.0 });
+            const pxW = Math.max(1, Math.round(vp.width));
+            const pxH = Math.max(1, Math.round(vp.height));
             const c = document.createElement('canvas');
-            c.width = vp.width; c.height = vp.height;
-            await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
-            const jpgBytes = await new Promise(r => c.toBlob(b => b.arrayBuffer().then(r), 'image/jpeg', 0.94));
+            c.width = pxW; c.height = pxH;
+            const ctx = c.getContext('2d', { alpha: false });
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, pxW, pxH);
+            await page.render({ canvasContext: ctx, viewport: vp }).promise;
+            const jpgBytes = await new Promise((resolve, reject) => c.toBlob(b => b ? b.arrayBuffer().then(resolve) : reject(new Error('Canvas encoding failed')), 'image/jpeg', 0.94));
             const img = await unlockedDoc.embedJpg(jpgBytes);
             const origVp = page.getViewport({ scale: 1.0 });
             const newPage = unlockedDoc.addPage([origVp.width, origVp.height]);
             newPage.drawImage(img, { x: 0, y: 0, width: origVp.width, height: origVp.height });
+            page.cleanup();
           }
+          await pdf.destroy();
 
           const outBytes = await unlockedDoc.save();
           const blob = new Blob([outBytes], { type: 'application/pdf' });
@@ -44422,42 +45889,60 @@ window.wmkOnTabActivated = () => {
 
     async function hfExportPDF() {
       if (!hfState.bytes) return;
-      const pdfDoc = await PDFLib.PDFDocument.load(hfState.bytes);
-      const famSel = document.getElementById('hfFontFamily').value;
-      let fontKey = PDFLib.StandardFonts.Helvetica;
-      if (famSel === 'Helvetica') fontKey = hfState.bold && hfState.italic ? PDFLib.StandardFonts.HelveticaBoldOblique : hfState.bold ? PDFLib.StandardFonts.HelveticaBold : hfState.italic ? PDFLib.StandardFonts.HelveticaOblique : PDFLib.StandardFonts.Helvetica;
-      if (famSel === 'TimesRoman') fontKey = hfState.bold && hfState.italic ? PDFLib.StandardFonts.TimesRomanBoldItalic : hfState.bold ? PDFLib.StandardFonts.TimesRomanBold : hfState.italic ? PDFLib.StandardFonts.TimesRomanItalic : PDFLib.StandardFonts.TimesRoman;
-      if (famSel === 'Courier') fontKey = hfState.bold && hfState.italic ? PDFLib.StandardFonts.CourierBoldOblique : hfState.bold ? PDFLib.StandardFonts.CourierBold : hfState.italic ? PDFLib.StandardFonts.CourierOblique : PDFLib.StandardFonts.Courier;
+      try {
+        const pdfDoc = await PDFLib.PDFDocument.load(hfState.bytes.slice(0));
+        const famSel = document.getElementById('hfFontFamily').value;
+        let fontKey = PDFLib.StandardFonts.Helvetica;
+        if (famSel === 'Helvetica') fontKey = hfState.bold && hfState.italic ? PDFLib.StandardFonts.HelveticaBoldOblique : hfState.bold ? PDFLib.StandardFonts.HelveticaBold : hfState.italic ? PDFLib.StandardFonts.HelveticaOblique : PDFLib.StandardFonts.Helvetica;
+        if (famSel === 'TimesRoman') fontKey = hfState.bold && hfState.italic ? PDFLib.StandardFonts.TimesRomanBoldItalic : hfState.bold ? PDFLib.StandardFonts.TimesRomanBold : hfState.italic ? PDFLib.StandardFonts.TimesRomanItalic : PDFLib.StandardFonts.TimesRoman;
+        if (famSel === 'Courier') fontKey = hfState.bold && hfState.italic ? PDFLib.StandardFonts.CourierBoldOblique : hfState.bold ? PDFLib.StandardFonts.CourierBold : hfState.italic ? PDFLib.StandardFonts.CourierOblique : PDFLib.StandardFonts.Courier;
 
-      const font = await pdfDoc.embedFont(fontKey);
-      const size = Number(document.getElementById('hfFontSize').value) || 11;
-      const hex = document.getElementById('hfTextColor').value;
-      const r = parseInt(hex.slice(1, 3), 16) / 255;
-      const g = parseInt(hex.slice(3, 5), 16) / 255;
-      const b = parseInt(hex.slice(5, 7), 16) / 255;
-      const my = Number(document.getElementById('hfMarginY').value) || 24;
-      const mx = Number(document.getElementById('hfMarginX').value) || 36;
-
-      const pages = pdfDoc.getPages();
-      pages.forEach((page, idx) => {
-        const { width, height } = page.getSize();
-        const { header, footer } = hfBuildStringsForPage(idx);
-        const drawLine = (txt, align, y) => {
-          if (!txt) return;
-          const tw = font.widthOfTextAtSize(txt, size);
-          const x = align === 'left' ? mx : align === 'right' ? width - mx - tw : (width - tw) / 2;
-          page.drawText(txt, { x: Math.max(8, x), y, size, font, color: PDFLib.rgb(r, g, b) });
+        const font = await pdfDoc.embedFont(fontKey);
+        const size = Number(document.getElementById('hfFontSize').value) || 11;
+        const hex = document.getElementById('hfTextColor').value;
+        const r = parseInt(hex.slice(1, 3), 16) / 255;
+        const g = parseInt(hex.slice(3, 5), 16) / 255;
+        const b = parseInt(hex.slice(5, 7), 16) / 255;
+        const my = Number(document.getElementById('hfMarginY').value) || 24;
+        const mx = Number(document.getElementById('hfMarginX').value) || 36;
+        let sanitizedAny = false;
+        const toWinAnsiSafe = (str) => {
+          return String(str || '').replace(/[^\x20-\x7E\xA0-\xFF]/g, (ch) => {
+            sanitizedAny = true;
+            if (ch === '—' || ch === '–') return '-';
+            if (ch === '‘' || ch === '’') return "'";
+            if (ch === '“' || ch === '”') return '"';
+            if (ch === '•') return '*';
+            if (ch === '₹') return 'Rs.';
+            return '';
+          });
         };
-        drawLine(header, hfState.headerAlign, height - my);
-        drawLine(footer, hfState.footerAlign, my);
-      });
 
-      const outBytes = await pdfDoc.save();
-      const blob = new Blob([outBytes], { type: 'application/pdf' });
-      const fname = hfState.file.name.replace(/\.pdf$/i, '') + '_header_footer.pdf';
-      saveAs(blob, fname);
-      document.getElementById('hfResultBanner').classList.remove('hidden');
-      fm8ShowToast('Header & Footer PDF downloaded!', 'success');
+        const pages = pdfDoc.getPages();
+        pages.forEach((page, idx) => {
+          const { width, height } = page.getSize();
+          const { header, footer } = hfBuildStringsForPage(idx);
+          const drawLine = (txt, align, y) => {
+            const safeTxt = toWinAnsiSafe(txt);
+            if (!safeTxt) return;
+            const tw = font.widthOfTextAtSize(safeTxt, size);
+            const x = align === 'left' ? mx : align === 'right' ? width - mx - tw : (width - tw) / 2;
+            page.drawText(safeTxt, { x: Math.max(8, x), y, size, font, color: PDFLib.rgb(r, g, b) });
+          };
+          drawLine(header, hfState.headerAlign, height - my);
+          drawLine(footer, hfState.footerAlign, my);
+        });
+
+        const outBytes = await pdfDoc.save();
+        const blob = new Blob([outBytes], { type: 'application/pdf' });
+        const fname = hfState.file.name.replace(/\.pdf$/i, '') + '_header_footer.pdf';
+        saveAs(blob, fname);
+        document.getElementById('hfResultBanner').classList.remove('hidden');
+        fm8ShowToast(sanitizedAny ? 'PDF downloaded (some special symbols replaced for PDF font compatibility).' : 'Header & Footer PDF downloaded!', 'success');
+      } catch (err) {
+        console.error(err);
+        fm8ShowToast('Header & Footer export failed: ' + err.message, 'error');
+      }
     }
 
     // =========================================================================
@@ -44891,7 +46376,7 @@ window.wmkOnTabActivated = () => {
             return;
           }
 
-          const uniqueName = `${f.name}_${idx}`;
+          const uniqueName = `${(f.name || 'field').replace(/\s+/g, '_')}_fm${idx}`;
           if (f.type === 'checkbox') {
             const cb = form.createCheckBox(uniqueName);
             cb.addToPage(page, { x, y, width: w, height: h });
@@ -44899,7 +46384,13 @@ window.wmkOnTabActivated = () => {
             if (f.readOnly) cb.enableReadOnly();
           } else if (f.type === 'radio') {
             const gName = ((f.groupName || 'radio_group_1').trim() || 'radio_group_1').replace(/\s+/g, '_');
-            if (!radioGroupsMap[gName]) radioGroupsMap[gName] = form.createRadioGroup(gName);
+            if (!radioGroupsMap[gName]) {
+              try {
+                radioGroupsMap[gName] = form.getRadioGroup(gName);
+              } catch (_) {
+                radioGroupsMap[gName] = form.createRadioGroup(gName);
+              }
+            }
             const rg = radioGroupsMap[gName];
             const optKey = `opt_${idx}`;
             rg.addOptionToPage(optKey, page, { x, y, width: w, height: h });
@@ -45201,69 +46692,119 @@ window.wmkOnTabActivated = () => {
       if (typeof window.showAppToast === 'function') window.showAppToast(msg, type);
     }
 
-    function drawFallbackQR(container, text, size) {
-      container.innerHTML = '';
-      const canvas = document.createElement('canvas');
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, size, size);
+    let idgQrFallbackLoading = false;
+    function ensureQRCodeLibrary(onReady) {
+      if (typeof window.QRCode !== 'undefined') return true;
+      if (idgQrFallbackLoading) return false;
+      idgQrFallbackLoading = true;
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js';
+      script.onload = () => {
+        idgQrFallbackLoading = false;
+        if (typeof onReady === 'function') onReady();
+      };
+      script.onerror = () => {
+        idgQrFallbackLoading = false;
+      };
+      document.head.appendChild(script);
+      return false;
+    }
 
-      const cells = 25;
-      const cellSize = Math.floor(size / cells);
-      const offset = Math.floor((size - cells * cellSize) / 2);
-
-      function drawFinder(gx, gy) {
-        ctx.fillStyle = '#000000';
-        ctx.fillRect(offset + gx * cellSize, offset + gy * cellSize, 7 * cellSize, 7 * cellSize);
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(offset + (gx + 1) * cellSize, offset + (gy + 1) * cellSize, 5 * cellSize, 5 * cellSize);
-        ctx.fillStyle = '#000000';
-        ctx.fillRect(offset + (gx + 2) * cellSize, offset + (gy + 2) * cellSize, 3 * cellSize, 3 * cellSize);
+    function encodeQrUtf8String(str) {
+      const clean = String(str || '').replace(/\r\n/g, '\n').trim();
+      try {
+        // qrcodejs reads JS char codes directly; converting to UTF-8 byte-string makes Hindi/Unicode scan reliably.
+        return unescape(encodeURIComponent(clean));
+      } catch (e) {
+        return clean.replace(/[^\x20-\x7E\n]/g, '?');
       }
-
-      drawFinder(0, 0);
-      drawFinder(cells - 7, 0);
-      drawFinder(0, cells - 7);
-
-      let hash = 2166136261;
-      for (let i = 0; i < text.length; i++) {
-        hash ^= text.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
-      }
-
-      ctx.fillStyle = '#000000';
-      for (let r = 0; r < cells; r++) {
-        for (let c = 0; c < cells; c++) {
-          const inTopLeft = (r < 8 && c < 8);
-          const inTopRight = (r < 8 && c >= cells - 8);
-          const inBottomLeft = (r >= cells - 8 && c < 8);
-          if (inTopLeft || inTopRight || inBottomLeft) continue;
-          const bit = ((hash >>> ((r * cells + c) % 24)) ^ (r * 31 + c * 17 + text.length)) & 1;
-          if (bit) ctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize, cellSize);
-        }
-      }
-      container.appendChild(canvas);
     }
 
     function renderQRInto(container, payload, size) {
+      if (!container) return;
       container.innerHTML = '';
-      try {
-        if (typeof QRCode !== 'undefined') {
-          new QRCode(container, {
-            text: payload,
-            width: size,
-            height: size,
+      const rawText = String(payload || '').replace(/\r\n/g, '\n').trim() || 'ID CARD';
+
+      if (typeof window.QRCode === 'undefined') {
+        const msg = document.createElement('div');
+        msg.style.cssText = `width:${size}px;height:${size}px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:9px;line-height:1.25;color:#475569;background:#f8fafc;padding:4px;font-weight:600;`;
+        msg.textContent = 'QR loading... Connect internet';
+        container.appendChild(msg);
+        ensureQRCodeLibrary(() => {
+          if (typeof window.idgRefreshView === 'function') window.idgRefreshView();
+        });
+        return;
+      }
+
+      const hiRes = 256;
+      const quietZone = 10;
+      const innerSize = hiRes - quietZone * 2;
+      const candidates = [
+        { text: encodeQrUtf8String(rawText), level: window.QRCode.CorrectLevel.L },
+        { text: encodeQrUtf8String(rawText.replace(/[^\x20-\x7E\n]/g, '')), level: window.QRCode.CorrectLevel.L },
+        { text: encodeQrUtf8String(rawText.slice(0, 600)), level: window.QRCode.CorrectLevel.L }
+      ];
+
+      let generatedCanvas = null;
+      for (const cand of candidates) {
+        if (!cand.text) continue;
+        const tempHost = document.createElement('div');
+        tempHost.style.cssText = 'position:fixed;left:-9999px;top:-9999px;opacity:0;pointer-events:none;';
+        document.body.appendChild(tempHost);
+        try {
+          new window.QRCode(tempHost, {
+            text: cand.text,
+            width: innerSize,
+            height: innerSize,
             colorDark: '#000000',
             colorLight: '#ffffff',
-            correctLevel: QRCode.CorrectLevel.M
+            correctLevel: cand.level
           });
-          return;
+          const srcCanvas = tempHost.querySelector('canvas');
+          if (srcCanvas && srcCanvas.width > 0) {
+            generatedCanvas = document.createElement('canvas');
+            generatedCanvas.width = hiRes;
+            generatedCanvas.height = hiRes;
+            const ctx = generatedCanvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, hiRes, hiRes);
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(srcCanvas, quietZone, quietZone, innerSize, innerSize);
+          }
+        } catch (err) {
+          generatedCanvas = null;
+        } finally {
+          tempHost.remove();
         }
-      } catch (e) {}
-      drawFallbackQR(container, payload, size);
+        if (generatedCanvas) break;
+      }
+
+      if (generatedCanvas) {
+        generatedCanvas.style.width = size + 'px';
+        generatedCanvas.style.height = size + 'px';
+        generatedCanvas.style.display = 'block';
+        generatedCanvas.style.imageRendering = 'pixelated';
+        generatedCanvas.setAttribute('aria-label', 'Scannable QR Code');
+        generatedCanvas.title = rawText;
+        container.appendChild(generatedCanvas);
+      } else {
+        const errBox = document.createElement('div');
+        errBox.style.cssText = `width:${size}px;height:${size}px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:9px;color:#b91c1c;background:#fef2f2;padding:4px;font-weight:700;`;
+        errBox.textContent = 'QR text too long';
+        container.appendChild(errBox);
+      }
     }
+
+    window.idgCopyQrPayload = function() {
+      const settings = getBaseSettings();
+      const rec = previewMode === 'bulk' && bulkRecords.length ? bulkRecords[Math.max(0, bulkCurrentPage - 1)] : getSingleRecord();
+      const payload = buildQRPayload(rec, settings);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(payload).then(() => notify('QR details copied!', 'success')).catch(() => notify('Could not copy QR details.', 'error'));
+      } else {
+        notify('Clipboard not available.', 'info');
+      }
+    };
 
     window.idgSwitchTab = function(tabId, btn) {
       const root = document.getElementById('idCardGenView');
@@ -45389,30 +46930,50 @@ window.wmkOnTabActivated = () => {
 
     function buildQRPayload(rec, settings) {
       const NL = '\n';
-      if (settings.qrMode === 'custom') return settings.qrText || ('ID: ' + rec.ID);
+      const val = (v) => String(v == null ? '' : v).trim();
+      const org = val(settings.orgName);
+      const sub = val(settings.orgSub);
+      const addr = val(settings.backAddress).replace(/\s+/g, ' ');
+      const isSchool = settings.template === 'tpl-school';
+
+      if (settings.qrMode === 'custom') {
+        return val(settings.qrText) || ('ID: ' + val(rec.ID));
+      }
       if (settings.qrMode === 'vcard') {
-        return [
+        const lines = [
           'BEGIN:VCARD',
           'VERSION:3.0',
-          'FN:' + rec.Name,
-          'ORG:' + settings.orgName,
-          'TITLE:' + rec.Role,
-          'TEL:' + rec.Phone,
-          'NOTE:ID ' + rec.ID + ' | Dept: ' + rec.Department + ' | Blood: ' + rec.Blood,
+          'FN:' + val(rec.Name),
+          org ? ('ORG:' + org) : '',
+          val(rec.Role) ? ('TITLE:' + val(rec.Role)) : '',
+          val(rec.Phone) ? ('TEL:' + val(rec.Phone)) : '',
+          addr ? ('ADR:;;' + addr + ';;;;') : '',
+          'NOTE:ID: ' + val(rec.ID) + ' | Dept: ' + val(rec.Department) + ' | Blood: ' + val(rec.Blood) + ' | Valid: ' + val(rec.IssueDate) + ' to ' + val(rec.ValidUpto),
           'END:VCARD'
-        ].join(NL);
+        ].filter(Boolean);
+        return lines.join(NL);
       }
-      return [
-        'ORGANIZATION: ' + settings.orgName,
-        'NAME: ' + rec.Name,
-        'DESIGNATION / CLASS: ' + rec.Role,
-        'ID / ROLL NO: ' + rec.ID,
-        'DEPT / STREAM: ' + rec.Department,
-        'PHONE: ' + rec.Phone,
-        'BLOOD GROUP: ' + rec.Blood,
-        'ISSUE DATE: ' + rec.IssueDate,
-        'VALID UPTO: ' + rec.ValidUpto
-      ].join(NL);
+      // Full ID Card Details (shows EVERY detail cleanly when scanned)
+      const lines = [
+        org ? ('ORG: ' + org) : '',
+        sub ? ('UNIT: ' + sub) : '',
+        val(rec.Name) ? ('NAME: ' + val(rec.Name)) : '',
+        val(rec.Role) ? ((isSchool ? 'CLASS: ' : 'ROLE: ') + val(rec.Role)) : '',
+        val(rec.ID) ? ((isSchool ? 'ROLL/ADM NO: ' : 'ID NO: ') + val(rec.ID)) : '',
+        val(rec.Department) ? ((isSchool ? 'STREAM/HOUSE: ' : 'DEPT: ') + val(rec.Department)) : '',
+        val(rec.Phone) ? ('PHONE: ' + val(rec.Phone)) : '',
+        val(rec.Blood) ? ('BLOOD GROUP: ' + val(rec.Blood)) : '',
+        val(rec.IssueDate) ? ('ISSUED: ' + val(rec.IssueDate)) : '',
+        val(rec.ValidUpto) ? ('VALID UPTO: ' + val(rec.ValidUpto)) : '',
+        addr ? ('ADDRESS: ' + addr) : ''
+      ];
+      if (rec._extra && typeof rec._extra === 'object') {
+        Object.keys(rec._extra).forEach(k => {
+          const ev = val(rec._extra[k]);
+          if (ev) lines.push(`${k.toUpperCase()}: ${ev}`);
+        });
+      }
+      return lines.filter(Boolean).join(NL);
     }
 
     function escapeHTML(str) {
@@ -45508,7 +47069,7 @@ window.wmkOnTabActivated = () => {
         '</div>';
 
       const qrBox = backDiv.querySelector('.idg-qr-box');
-      const qrSize = settings.orientation === 'portrait' ? 86 : 64;
+      const qrSize = settings.orientation === 'portrait' ? 96 : 72;
       renderQRInto(qrBox, buildQRPayload(rec, settings), qrSize);
 
       return { frontDiv, backDiv };
@@ -45520,6 +47081,14 @@ window.wmkOnTabActivated = () => {
       if (qrWrap) qrWrap.style.display = settings.qrMode === 'custom' ? 'block' : 'none';
       const lbl = document.getElementById('idg_activeSizeLabel');
       if (lbl) lbl.innerText = 'Size: ' + settings.dims.label + ' (' + settings.dims.widthMm + ' × ' + settings.dims.heightMm + ' mm)';
+
+      const previewEl = document.getElementById('idg_qrPreviewText');
+      if (previewEl) {
+        const previewRec = previewMode === 'bulk' && bulkRecords.length
+          ? (bulkRecords[Math.max(0, bulkCurrentPage - 1)] || getSingleRecord())
+          : getSingleRecord();
+        previewEl.textContent = buildQRPayload(previewRec, settings);
+      }
 
       if (previewMode === 'single') {
         renderSingleCard(settings);
@@ -45664,7 +47233,7 @@ window.wmkOnTabActivated = () => {
       hidden.appendChild(pair.frontDiv);
       hidden.appendChild(pair.backDiv);
 
-      const baseName = document.getElementById('idg_empId').value || 'id-card';
+      const baseName = (window.sanitizePortalFilename ? window.sanitizePortalFilename(document.getElementById('idg_empId').value || 'id-card') : (document.getElementById('idg_empId').value || 'id-card'));
       const frontCanvas = await html2canvas(pair.frontDiv, { scale: 3, useCORS: true });
       const frontLink = document.createElement('a');
       frontLink.download = baseName + '-FRONT.png';
@@ -45706,7 +47275,8 @@ window.wmkOnTabActivated = () => {
       pdf.addImage(frontCanvas.toDataURL('image/png'), 'PNG', 0, 0, w, h);
       pdf.addPage([w, h], settings.orientation === 'portrait' ? 'p' : 'l');
       pdf.addImage(backCanvas.toDataURL('image/png'), 'PNG', 0, 0, w, h);
-      pdf.save((document.getElementById('idg_empId').value || 'id-card') + '-Front-Back.pdf');
+      const pdfName = (window.sanitizePortalFilename ? window.sanitizePortalFilename((document.getElementById('idg_empId').value || 'id-card') + '-Front-Back', 'id-card', 'pdf') : ((document.getElementById('idg_empId').value || 'id-card') + '-Front-Back.pdf'));
+      pdf.save(pdfName);
       hidden.innerHTML = '';
       notify('ID Card PDF exported!', 'success');
     };
@@ -45768,16 +47338,24 @@ window.wmkOnTabActivated = () => {
           rows = parseCSVText(new TextDecoder('utf-8').decode(evt.target.result));
         }
 
-        bulkRecords = rows.map(row => ({
-          Name: row.Name || row.name || '',
-          Role: row.Role || row.role || row.Designation || row.Class || '',
-          ID: row.ID || row.id || row.EmpID || row.RollNo || '',
-          Department: row.Department || row.department || row.Dept || row.Stream || '',
-          Phone: String(row.Phone || row.phone || ''),
-          Blood: row.Blood || row.blood || row.BloodGroup || '',
-          IssueDate: String(row.IssueDate || row.issueDate || '01-04-2026'),
-          ValidUpto: String(row.ValidUpto || row.validUpto || '31-03-2027')
-        })).filter(r => r.Name || r.ID);
+        const knownKeys = new Set(['Name','name','Role','role','Designation','Class','ID','id','EmpID','RollNo','Department','department','Dept','Stream','Phone','phone','Blood','blood','BloodGroup','IssueDate','issueDate','ValidUpto','validUpto']);
+        bulkRecords = rows.map(row => {
+          const extra = {};
+          Object.keys(row).forEach(k => {
+            if (!knownKeys.has(k) && String(row[k] || '').trim()) extra[k] = String(row[k]).trim();
+          });
+          return {
+            Name: row.Name || row.name || '',
+            Role: row.Role || row.role || row.Designation || row.Class || '',
+            ID: row.ID || row.id || row.EmpID || row.RollNo || '',
+            Department: row.Department || row.department || row.Dept || row.Stream || '',
+            Phone: String(row.Phone || row.phone || ''),
+            Blood: row.Blood || row.blood || row.BloodGroup || '',
+            IssueDate: String(row.IssueDate || row.issueDate || '01-04-2026'),
+            ValidUpto: String(row.ValidUpto || row.validUpto || '31-03-2027'),
+            _extra: extra
+          };
+        }).filter(r => r.Name || r.ID);
 
         bulkCurrentPage = 1;
         document.getElementById('idg_bulkCountBadge').innerText = bulkRecords.length;
@@ -46045,7 +47623,7 @@ window.wmkOnTabActivated = () => {
     ];
 
     const ACTION_VERBS = ['Spearheaded', 'Optimized', 'Implemented', 'Managed', 'Reduced', 'Automated', 'Delivered', 'Coordinated'];
-    const STORAGE_KEY = 'proresume_cv_studio_30_v3';
+    const STORAGE_KEY = 'filemaster_resume_cv_studio_30_v3';
 
     function rb_getEmptyState() {
       return {
@@ -46160,12 +47738,30 @@ window.wmkOnTabActivated = () => {
     let activeCatFilter = 'all';
     let activeExtraFilter = 'all';
 
+    function rb_mergeState(parsed) {
+      const base = rb_getEmptyState();
+      if (!parsed || typeof parsed !== 'object') return base;
+      return {
+        ...base,
+        ...parsed,
+        style: { ...base.style, ...(parsed.style || {}) },
+        personal: { ...base.personal, ...(parsed.personal || {}) },
+        skills: { ...base.skills, ...(parsed.skills || {}) },
+        custom: { ...base.custom, ...(parsed.custom || {}) },
+        sectionOrder: Array.isArray(parsed.sectionOrder) && parsed.sectionOrder.length ? parsed.sectionOrder : base.sectionOrder,
+        experience: Array.isArray(parsed.experience) ? parsed.experience : [],
+        education: Array.isArray(parsed.education) ? parsed.education : [],
+        projects: Array.isArray(parsed.projects) ? parsed.projects : [],
+        certs: Array.isArray(parsed.certs) ? parsed.certs : []
+      };
+    }
+
     function rb_loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          return { ...rb_getEmptyState(), ...parsed };
+          return rb_mergeState(parsed);
         }
       } catch (e) {}
       return rb_getDemoState('resume');
@@ -46188,10 +47784,11 @@ window.wmkOnTabActivated = () => {
     }
 
     function rb_switchTab(tabId, btn) {
-      document.querySelectorAll('#resumeBuilderView ' + '.nav-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#resumeBuilderView .nav-tab').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
-      document.querySelectorAll('#resumeBuilderView ' + '.tab-panel').forEach(p => p.classList.remove('active'));
-      document.getElementById('rb_tab-' + tabId).classList.add('active');
+      document.querySelectorAll('#resumeBuilderView .tab-panel').forEach(p => p.classList.remove('active'));
+      const panel = document.getElementById('rb_tab-' + tabId);
+      if (panel) panel.classList.add('active');
     }
 
     function rb_setMobileView(mode) {
@@ -46291,6 +47888,7 @@ window.wmkOnTabActivated = () => {
     }
 
     document.addEventListener('input', (e) => {
+      if (!e.target || !e.target.getAttribute || !e.target.closest('#resumeBuilderView')) return;
       const bind = e.target.getAttribute('data-bind');
       if (!bind) return;
       const parts = bind.split('.');
@@ -46298,7 +47896,8 @@ window.wmkOnTabActivated = () => {
       for (let i = 0; i < parts.length - 1; i++) obj = obj[parts[i]];
       obj[parts[parts.length - 1]] = e.target.value;
       if (bind === 'personal.summary') {
-        document.getElementById('rb_summary-count').textContent = e.target.value.length + ' chars';
+        const cnt = document.getElementById('rb_summary-count');
+        if (cnt) cnt.textContent = e.target.value.length + ' chars';
       }
       rb_saveState(); rb_renderResume(); rb_updateCompleteness();
     });
@@ -46573,7 +48172,8 @@ window.wmkOnTabActivated = () => {
 
     function rb_renderResume() {
       const sheet = document.getElementById('rb_resume-sheet');
-      const root = document.documentElement;
+      const root = document.getElementById('resumeBuilderView') || document.documentElement;
+      if (!sheet) return;
       root.style.setProperty('--resume-accent', state.style.accent);
       root.style.setProperty('--resume-accent-soft', state.style.accentSoft);
       root.style.setProperty('--resume-font', state.style.font);
@@ -46716,7 +48316,10 @@ window.wmkOnTabActivated = () => {
       document.getElementById('rb_strength-text').textContent = score + '%';
     }
 
-    function rb_setZoom(val) { document.documentElement.style.setProperty('--resume-scale', val); }
+    function rb_setZoom(val) {
+      const root = document.getElementById('resumeBuilderView') || document.documentElement;
+      root.style.setProperty('--resume-scale', val);
+    }
     function rb_autoFitZoom() {
       const pane = document.querySelector('#resumeBuilderView .preview-scroll');
       if (!pane) return;
@@ -46755,7 +48358,7 @@ window.wmkOnTabActivated = () => {
       reader.onload = function(ev) {
         try {
           const parsed = JSON.parse(ev.target.result);
-          state = { ...rb_getEmptyState(), ...parsed };
+          state = rb_mergeState(parsed);
           rb_saveState(); rb_syncInputsFromState(); rb_renderTemplateGallery();
           rb_renderColorSwatches(); rb_renderDynamicLists(); rb_renderSectionOrderList();
           rb_renderResume(); rb_updateCompleteness();
@@ -46766,7 +48369,42 @@ window.wmkOnTabActivated = () => {
       e.target.value = '';
     }
 
-    window.rbOnTabActivated = function() { rb_renderResume(); rb_autoFitZoom(); }; rb_init();
+    Object.assign(window, {
+      rb_switchTab,
+      rb_setMobileView,
+      rb_filterCategory,
+      rb_filterExtra,
+      rb_selectTemplate,
+      rb_selectAccent,
+      rb_updateStyle,
+      rb_toggleSetting,
+      rb_insertSummaryStarter,
+      rb_handlePhotoUpload,
+      rb_restoreSampleAvatar,
+      rb_removePhoto,
+      rb_addExperience,
+      rb_addEducation,
+      rb_addProject,
+      rb_addCert,
+      rb_updateListItem,
+      rb_appendVerb,
+      rb_removeItem,
+      rb_moveItem,
+      rb_toggleSectionVis,
+      rb_moveSection,
+      rb_setZoom,
+      rb_autoFitZoom,
+      rb_loadDemoData,
+      rb_clearAllData,
+      rb_exportJSON,
+      rb_importJSON
+    });
+
+    window.rbOnTabActivated = function() {
+      rb_renderResume();
+      requestAnimationFrame(rb_autoFitZoom);
+    };
+    rb_init();
   
   })();
   </script>
@@ -47066,37 +48704,281 @@ window.wmkOnTabActivated = () => {
   (() => {
     "use strict";
 
-    const FULL_PAGE_DROP_TOOLS = new Set([
-      "mergepdfimg",
-      "splitpdf",
-      "pagenum",
-      "ocr",
-      "editStudio",
-      "editPdf",
-      "editImg",
-      "indexmaker",
-      "watermark"
-    ]);
+    // ================= 1. PER-TOOL SHORT "HOW TO USE" GUIDES =================
+    const TOOL_GUIDES = {
+      pdf: {
+        summary: "Reduce PDF file size while keeping text and graphics sharp.",
+        steps: ["Select, drop, or paste PDFs", "Pick compression or KB/MB target", "Click Compress PDF & download"],
+        formats: "PDF (Multiple)"
+      },
+      img: {
+        summary: "Resize and compress JPG, PNG, or WebP photos to exact KB/MB targets.",
+        steps: ["Select, drop, or paste images", "Choose Recommended or Custom KB/MB", "Click Resize img & download"],
+        formats: "JPG, PNG, WebP"
+      },
+      img2pdf: {
+        summary: "Convert images into individual PDFs or check Merge all IMG to single PDF file.",
+        steps: ["Select, drop, or paste images", "Choose layout & optional Merge box", "Click Convert / Merge & download"],
+        formats: "JPG, PNG, WebP (500+)"
+      },
+      pdf2img: {
+        summary: "Convert every PDF page into crisp JPG or lossless PNG images.",
+        steps: ["Select, drop, or paste PDFs", "Pick 150/300 DPI & JPG or PNG", "Click Convert to Images & save"],
+        formats: "PDF (Multiple)"
+      },
+      mergepdfimg: {
+        summary: "Combine multiple PDFs or images into one organized PDF or merged image.",
+        steps: ["Select, drop, or paste 2+ files", "Reorder pages & choose layout", "Click Merge & download"],
+        formats: "PDF, JPG, PNG, WebP"
+      },
+      splitpdf: {
+        summary: "Split a PDF by custom page ranges, scissor cuts, intervals, or target size.",
+        steps: ["Select, drop, or paste 1 PDF", "Choose range, cut, or KB/MB split", "Click Split & download ZIP/PDF"],
+        formats: "PDF"
+      },
+      pagenum: {
+        summary: "Add customizable page numbers with live preview, fonts, and margins.",
+        steps: ["Select, drop, or paste 1 PDF", "Set position, style & skip cover", "Preview & download PDF"],
+        formats: "PDF"
+      },
+      ocr: {
+        summary: "Extract editable Hindi & English text from images and scanned PDFs.",
+        steps: ["Select, drop, or paste files", "Pick language (Eng / Hin / Auto)", "Click Extract Text & copy/export"],
+        formats: "JPG, PNG, WebP, BMP, TIFF, PDF"
+      },
+      editStudio: {
+        summary: "Edit PDF text, add shapes, highlights, signatures, or retouch images in one studio.",
+        steps: ["Select, drop, or paste PDF/IMG", "Use left tools to edit or sign", "Save edited PDF or Image"],
+        formats: "PDF, JPG, PNG, WebP"
+      },
+      bw: {
+        summary: "Convert colored PDFs or photos into crisp grayscale or B&W scan documents.",
+        steps: ["Select, drop, or paste files", "Pick Grayscale or Scan B&W", "Download clean B&W output"],
+        formats: "PDF, JPG, PNG, WebP"
+      },
+      bgremove: {
+        summary: "Remove or replace photo backgrounds automatically right in your browser.",
+        steps: ["Select, drop, or paste 1 photo", "Auto-remove or refine edges", "Choose transparent/color BG & save"],
+        formats: "JPG, PNG, WebP"
+      },
+      collage: {
+        summary: "Combine 1 to 25 photos into customizable grid frames and aspect ratios.",
+        steps: ["Select, drop, or paste photos", "Pick grid layout & frame style", "Download HD collage image"],
+        formats: "JPG, PNG, WebP (1–25)"
+      },
+      passport: {
+        summary: "Create 300 DPI passport size photos with custom backgrounds and A4 print sheets.",
+        steps: ["Select, drop, or paste 1 photo", "Crop, remove BG & choose size", "Export single or A4 print sheet"],
+        formats: "JPG, PNG, WebP"
+      },
+      indexmaker: {
+        summary: "Generate a clickable Table of Contents (Index) page and PDF bookmarks.",
+        steps: ["Select, drop, or paste 1 PDF", "Auto-detect / OCR or add entries", "Download PDF with Index & bookmarks"],
+        formats: "PDF"
+      },
+      watermark: {
+        summary: "Add text/logo watermarks or clean up watermarks on PDFs and images.",
+        steps: ["Select, drop, or paste files", "Customize text, logo & opacity", "Process & download output"],
+        formats: "PDF, JPG, PNG, WebP, BMP"
+      },
+      sign: {
+        summary: "Draw, type, or upload your signature and stamp it onto any PDF or image.",
+        steps: ["Select, drop, or paste PDF/IMG", "Draw/upload signature & place it", "Export signed PDF or image"],
+        formats: "PDF, JPG, PNG, WebP"
+      },
+      rotate: {
+        summary: "Rotate individual pages or entire PDFs and images by 90°, 180°, or 270°.",
+        steps: ["Select, drop, or paste files", "Rotate selected or all pages", "Download rotated PDF / ZIP"],
+        formats: "PDF, JPG, PNG, WebP"
+      },
+      crop: {
+        summary: "Trim margins and crop PDF pages or images with aspect ratio presets.",
+        steps: ["Select, drop, or paste files", "Drag crop box & pick scope", "Click Crop & download output"],
+        formats: "PDF, JPG, PNG, WebP"
+      },
+      idcard: {
+        summary: "Arrange front and back ID card scans onto one printable A4 sheet.",
+        steps: ["Drop or click Front & Back ID", "Adjust size, layout & alignment", "Export print-ready sheet"],
+        formats: "PDF, JPG, PNG, WebP"
+      },
+      organize: {
+        summary: "Reorder, duplicate, rotate, delete, or merge pages inside a PDF visually.",
+        steps: ["Select, drop, or paste 1 PDF", "Drag pages to reorder or edit", "Download organized PDF"],
+        formats: "PDF"
+      },
+      security: {
+        summary: "Lock a PDF with a password or unlock a password-protected PDF locally.",
+        steps: ["Select, drop, or paste 1 PDF", "Set password or enter existing", "Click Encrypt / Unlock & save"],
+        formats: "PDF"
+      },
+      headerfooter: {
+        summary: "Add custom headers, footers, page numbers, and dates across all PDF pages.",
+        steps: ["Select, drop, or paste 1 PDF", "Type text & choose alignment", "Preview & download PDF"],
+        formats: "PDF"
+      },
+      forms: {
+        summary: "Fill existing PDF form fields or add new text, checkbox, radio & dropdown fields.",
+        steps: ["Select, drop, or paste 1 PDF", "Click fields to fill or add new", "Save fillable or flattened PDF"],
+        formats: "PDF"
+      }
+    };
+
+    const CARD_TOOL_MAP = [
+      { sel: "#uploadCard", tool: "pdf", dynamic: true },
+      { sel: "#mg_heroDropzone", tool: "mergepdfimg" },
+      { sel: "#sp_heroDropzone", tool: "splitpdf" },
+      { sel: "#pn_drop-zone", tool: "pagenum" },
+      { sel: "#ocrDz", tool: "ocr" },
+      { sel: "#peDropCard", tool: "editStudio" },
+      { sel: "#ieDropCard", tool: "editStudio" },
+      { sel: "#bw_uploadCard", tool: "bw" },
+      { sel: "#bgr_uploadCard", tool: "bgremove" },
+      { sel: "#col_uploadCard", tool: "collage" },
+      { sel: "#pp_uploadCard", tool: "passport" },
+      { sel: "#indexMakerView #uploadDropzone", tool: "indexmaker" },
+      { sel: "#watermarkView #empty-dropzone", tool: "watermark" },
+      { sel: "#signUploadView .upload-card", tool: "sign" },
+      { sel: "#rotUploadView .upload-card", tool: "rotate" },
+      { sel: "#cropUploadView .upload-card", tool: "crop" },
+      { sel: "#orgUploadView .upload-card", tool: "organize" },
+      { sel: "#secUploadView .upload-card", tool: "security" },
+      { sel: "#hfUploadView .upload-card", tool: "headerfooter" },
+      { sel: "#frmUploadView .upload-card", tool: "forms" }
+    ];
+
+    function buildGuideHtml(info) {
+      const stepsHtml = info.steps
+        .map((st, idx) => `<div class="fm-guide-step"><span class="fm-guide-step-num">${idx + 1}</span><span>${st}</span></div>`)
+        .join("");
+      return `
+        <div class="fm-tool-guide-summary"><strong>How to use:</strong> ${info.summary}</div>
+        <div class="fm-tool-guide-steps">${stepsHtml}</div>
+      `;
+    }
+
+    function buildChipsHtml(info) {
+      return `
+        <span class="fm-drop-chip">Drag &amp; Drop Anywhere</span>
+        <span class="fm-drop-chip">Copy &amp; Paste (Ctrl+V)</span>
+        <span class="fm-drop-chip fmt">${info.formats}</span>
+        <span class="fm-drop-chip safe">100% Private (Local)</span>
+      `;
+    }
+
+    function injectGuideIntoCard(card, toolKey) {
+      if (!card) return;
+      const info = TOOL_GUIDES[toolKey] || TOOL_GUIDES.pdf;
+      card.classList.add("fm-has-unified-guide");
+
+      let guideBox = card.querySelector(".fm-tool-guide-box");
+      if (!guideBox) {
+        guideBox = document.createElement("div");
+        guideBox.className = "fm-tool-guide-box";
+        guideBox.addEventListener("click", (ev) => ev.stopPropagation());
+        const heading = card.querySelector("h1, h2, h3, .ocr-dz-title");
+        if (heading && heading.parentNode === card) {
+          heading.insertAdjacentElement("afterend", guideBox);
+        } else {
+          card.prepend(guideBox);
+        }
+      }
+      guideBox.innerHTML = buildGuideHtml(info);
+
+      let chipsBox = card.querySelector(".fm-unified-drop-chips");
+      if (!chipsBox) {
+        chipsBox = document.createElement("div");
+        chipsBox.className = "fm-unified-drop-chips";
+        chipsBox.addEventListener("click", (ev) => ev.stopPropagation());
+        card.appendChild(chipsBox);
+      }
+      chipsBox.innerHTML = buildChipsHtml(info);
+
+      // Add uniform "Paste (Ctrl+V)" button beside Select File if card doesn't already have one
+      const hasPasteBtn = card.querySelector(".fm-paste-btn, #ocrPasteBtn, [onclick*='studioPasteUnified']");
+      const primaryBtn = card.querySelector(".select-button, .btn-primary, #heroOpenPdfBtn, #empty-upload-btn, #ocrUploadBtn");
+      if (!hasPasteBtn && primaryBtn && primaryBtn.parentNode) {
+        const pasteBtn = document.createElement("button");
+        pasteBtn.type = "button";
+        pasteBtn.className = "fm-paste-btn";
+        pasteBtn.innerHTML = `<span>Paste (Ctrl+V)</span>`;
+        pasteBtn.addEventListener("click", async (ev) => {
+          ev.stopPropagation();
+          await pasteFromClipboardButton();
+        });
+        primaryBtn.insertAdjacentElement("afterend", pasteBtn);
+      }
+    }
+
+    function injectAllGuides() {
+      CARD_TOOL_MAP.forEach(({ sel, tool, dynamic }) => {
+        const card = document.querySelector(sel);
+        if (!card) return;
+        const resolvedTool = dynamic && TOOL_GUIDES[window.activeAppTool] ? window.activeAppTool : tool;
+        injectGuideIntoCard(card, resolvedTool);
+      });
+    }
+
+    // ================= 2. UNIVERSAL FULL-PAGE DRAG, DROP & COPY/PASTE =================
+    const FM8_SET = new Set(["sign", "rotate", "crop", "idcard", "organize", "security", "headerfooter", "forms"]);
 
     const INPUT_BY_TOOL = {
+      pdf: "fileInput",
+      img: "fileInput",
+      img2pdf: "fileInput",
+      pdf2img: "fileInput",
       mergepdfimg: "mg_fileInput",
       splitpdf: "sp_fileInput",
       pagenum: "pn_file-input",
       ocr: "ocrFileInput",
+      bw: "bw_fileInput",
+      bgremove: "bgr_fileInput",
+      collage: "col_fileInput",
+      passport: "pp_fileInput",
       indexmaker: "pdfFileInput",
-      watermark: "file-input"
+      watermark: "file-input",
+      sign: "signFileInput",
+      rotate: "rotFileInput",
+      crop: "cropFileInput",
+      organize: "orgFileInput",
+      security: "secFileInput",
+      headerfooter: "hfFileInput",
+      forms: "frmFileInput"
     };
 
+    const FULL_PAGE_DROP_TOOLS = new Set([
+      ...Object.keys(INPUT_BY_TOOL),
+      "editStudio",
+      "editPdf",
+      "editImg",
+      "idcard"
+    ]);
+
     const DROP_TEXT_BY_TOOL = {
-      mergepdfimg: "Drop PDF or Image files here",
-      splitpdf: "Drop your PDF file here",
-      pagenum: "Drop your PDF file here",
-      ocr: "Drop Images or PDF files here",
-      editStudio: "Drop PDF or Image file here",
-      editPdf: "Drop PDF or Image file here",
-      editImg: "Drop PDF or Image file here",
-      indexmaker: "Drop your PDF file here",
-      watermark: "Drop PDF or Image files here"
+      pdf: "Drop PDF files anywhere to compress",
+      img: "Drop images anywhere to resize & compress",
+      img2pdf: "Drop images anywhere to convert to PDF",
+      pdf2img: "Drop PDF files anywhere to convert to images",
+      mergepdfimg: "Drop PDF or image files anywhere to merge",
+      splitpdf: "Drop your PDF file anywhere to split",
+      pagenum: "Drop your PDF file anywhere to add page numbers",
+      ocr: "Drop images or PDF files anywhere to extract text",
+      editStudio: "Drop PDF or image file anywhere to edit",
+      editPdf: "Drop PDF or image file anywhere to edit",
+      editImg: "Drop PDF or image file anywhere to edit",
+      bw: "Drop PDF or image files anywhere for B&W conversion",
+      bgremove: "Drop a photo anywhere to remove background",
+      collage: "Drop 1–25 photos anywhere for collage",
+      passport: "Drop a photo anywhere for passport size maker",
+      indexmaker: "Drop your PDF file anywhere to build Index",
+      watermark: "Drop PDF or image files anywhere for watermark",
+      sign: "Drop PDF or image anywhere to sign",
+      rotate: "Drop PDF or image files anywhere to rotate",
+      crop: "Drop PDF or image files anywhere to crop",
+      idcard: "Drop Front / Back ID card file anywhere",
+      organize: "Drop your PDF file anywhere to organize pages",
+      security: "Drop your PDF file anywhere to Lock or Unlock",
+      headerfooter: "Drop your PDF file anywhere to add Header/Footer",
+      forms: "Drop your PDF file anywhere to edit Forms"
     };
 
     let dragDepth = 0;
@@ -47131,13 +49013,75 @@ window.wmkOnTabActivated = () => {
       return out;
     }
 
+    function showToastSafe(msg, type = "info") {
+      if (typeof window.showAppToast === "function") window.showAppToast(msg, type);
+    }
+
+    async function routeIncomingFiles(tool, files) {
+      if (!files || !files.length) return;
+      if (tool === "editImg" && typeof window.ieHandleIncomingFile === "function") {
+        await window.ieHandleIncomingFile(files[0]);
+      } else if ((tool === "editStudio" || tool === "editPdf") && typeof window.peHandleIncomingFile === "function") {
+        await window.peHandleIncomingFile(files[0]);
+      } else if (FM8_SET.has(tool) && typeof window.fm8RouteIncomingFiles === "function") {
+        await window.fm8RouteIncomingFiles(files);
+      } else if (INPUT_BY_TOOL[tool]) {
+        dispatchFilesToInput(INPUT_BY_TOOL[tool], files);
+      }
+    }
+
+    async function pasteFromClipboardButton() {
+      const tool = window.activeAppTool;
+      if (!FULL_PAGE_DROP_TOOLS.has(tool)) return;
+      if (!navigator.clipboard || !navigator.clipboard.read) {
+        showToastSafe("Press Ctrl + V to paste a copied file or screenshot.", "info");
+        return;
+      }
+      try {
+        const clipItems = await navigator.clipboard.read();
+        const files = [];
+        for (const item of clipItems) {
+          const matchType = item.types.find(t => t === "application/pdf" || t.startsWith("image/"));
+          if (matchType) {
+            const blob = await item.getType(matchType);
+            const ext = matchType === "application/pdf" ? "pdf" : (matchType.split("/")[1] || "png").replace("jpeg", "jpg");
+            files.push(new File([blob], `pasted-${Date.now()}.${ext}`, { type: matchType }));
+          }
+        }
+        if (files.length) {
+          await routeIncomingFiles(tool, files);
+        } else {
+          showToastSafe("No file/image found in clipboard. Press Ctrl + V after copying a file.", "info");
+        }
+      } catch (_) {
+        showToastSafe("Press Ctrl + V on your keyboard to paste a copied file or image.", "info");
+      }
+    }
+
     const dropOverlay = document.getElementById("dropOverlay");
     const dropOverlayText = document.getElementById("dropOverlayText");
+
+    if (dropOverlay && !dropOverlay.querySelector(".fm-drop-subhint")) {
+      const sub = document.createElement("span");
+      sub.className = "fm-drop-subhint";
+      sub.textContent = "Release anywhere on the page — or press Ctrl + V to paste";
+      dropOverlay.appendChild(sub);
+    }
+
+    function hideAllDropOverlays() {
+      dragDepth = 0;
+      dropOverlay?.classList.remove("visible");
+      document.getElementById("fm8GlobalDropOverlay")?.classList.remove("visible");
+      document.querySelectorAll(".drag-over, .drag, .dragover, .drag-over-zone, .drag-active, .dragging").forEach((el) => {
+        el.classList.remove("drag-over", "drag", "dragover", "drag-over-zone", "drag-active", "dragging");
+      });
+    }
 
     document.addEventListener("dragenter", (e) => {
       const tool = window.activeAppTool;
       if (!FULL_PAGE_DROP_TOOLS.has(tool) || !hasTransferFiles(e)) return;
       e.preventDefault();
+      e.stopPropagation();
       dragDepth++;
       if (dropOverlayText && DROP_TEXT_BY_TOOL[tool]) {
         dropOverlayText.textContent = DROP_TEXT_BY_TOOL[tool];
@@ -47149,59 +49093,65 @@ window.wmkOnTabActivated = () => {
       const tool = window.activeAppTool;
       if (!FULL_PAGE_DROP_TOOLS.has(tool) || !hasTransferFiles(e)) return;
       e.preventDefault();
+      e.stopPropagation();
       if (e.dataTransfer) e.dataTransfer.dropEffect = "copy";
     }, true);
 
     document.addEventListener("dragleave", (e) => {
       const tool = window.activeAppTool;
       if (!FULL_PAGE_DROP_TOOLS.has(tool)) {
-        dragDepth = 0;
+        hideAllDropOverlays();
         return;
       }
       if (!hasTransferFiles(e)) return;
       dragDepth = Math.max(0, dragDepth - 1);
       if (dragDepth === 0 || e.relatedTarget === null) {
-        dragDepth = 0;
-        dropOverlay?.classList.remove("visible");
+        hideAllDropOverlays();
       }
     }, true);
+
+    document.addEventListener("dragend", hideAllDropOverlays, true);
 
     document.addEventListener("drop", async (e) => {
       const tool = window.activeAppTool;
       if (!FULL_PAGE_DROP_TOOLS.has(tool) || !hasTransferFiles(e)) return;
       e.preventDefault();
       e.stopPropagation();
-      dragDepth = 0;
-      dropOverlay?.classList.remove("visible");
-      document.querySelectorAll(".drag-over, .drag, .dragover, .drag-over-zone, .drag-active, .dragging").forEach((el) => {
-        el.classList.remove("drag-over", "drag", "dragover", "drag-over-zone", "drag-active", "dragging");
-      });
+      hideAllDropOverlays();
 
       const files = Array.from(e.dataTransfer?.files || []);
       if (!files.length) return;
-
-      if (tool === "editImg" && typeof window.ieHandleIncomingFile === "function") {
-        await window.ieHandleIncomingFile(files[0]);
-      } else if ((tool === "editStudio" || tool === "editPdf") && typeof window.peHandleIncomingFile === "function") {
-        await window.peHandleIncomingFile(files[0]);
-      } else if (INPUT_BY_TOOL[tool]) {
-        dispatchFilesToInput(INPUT_BY_TOOL[tool], files);
-      }
+      await routeIncomingFiles(tool, files);
     }, true);
 
-    // Add full-page Ctrl+V paste support for tools that did not have it
-    window.addEventListener("paste", (e) => {
+    // Universal full-page Ctrl+V paste handler for ALL 23 file-based tools (capture phase prevents double-adds!)
+    window.addEventListener("paste", async (e) => {
       const tool = window.activeAppTool;
-      if (tool !== "indexmaker" && tool !== "watermark") return;
+      if (!FULL_PAGE_DROP_TOOLS.has(tool)) return;
       const activeEl = document.activeElement;
       if (activeEl && (activeEl.isContentEditable || ((activeEl.tagName === "INPUT" || activeEl.tagName === "TEXTAREA") && activeEl.type !== "file"))) return;
       const files = extractClipboardFiles(e);
       if (!files.length) return;
       e.preventDefault();
-      if (INPUT_BY_TOOL[tool]) {
-        dispatchFilesToInput(INPUT_BY_TOOL[tool], files);
+      e.stopPropagation();
+      await routeIncomingFiles(tool, files);
+    }, true);
+
+    // Keep batch uploadCard guide synced whenever switching between pdf / img / img2pdf / pdf2img
+    const prevSwitchTool = window.switchAppTool;
+    window.switchAppTool = function(tool) {
+      hideAllDropOverlays();
+      if (typeof prevSwitchTool === "function") prevSwitchTool(tool);
+      if (TOOL_GUIDES[tool]) {
+        const batchCard = document.getElementById("uploadCard");
+        if (batchCard && (tool === "pdf" || tool === "img" || tool === "img2pdf" || tool === "pdf2img")) {
+          injectGuideIntoCard(batchCard, tool);
+        }
       }
-    });
+    };
+
+    // Initial injection on load
+    injectAllGuides();
   })();
   </script>
 
@@ -47308,23 +49258,65 @@ window.wmkOnTabActivated = () => {
     return tip;
   }
 
-  function resolveTipData(el) {
-    if (!el) return null;
+  function isToolWorkspaceFileLoaded(el) {
+    const activeTool = window.activeAppTool || "allTools";
+    // Never show hover tooltips on Home / All Tools page or inside header/dropdown menus
+    if (activeTool === "allTools") return false;
+    if (el.closest("#allToolsView, .hub-tool-card, .app-header, .nav-dd-panel, .tool-switcher")) return false;
 
-    // 1. All Tools Hub Cards
-    const hubCard = el.closest(".hub-tool-card");
-    if (hubCard) {
-      const h3 = hubCard.querySelector("h3");
-      const p = hubCard.querySelector("p");
-      const title = h3 ? h3.textContent.trim() : "";
-      const desc = p ? p.textContent.trim() : (TOOL_TIPS[title.toLowerCase()] || "");
-      if (title) return { target: hubCard, title, desc: desc || "Click to open this tool." };
+    // Never show tooltips on empty upload screens / dropzones before a file is selected
+    if (el.closest(".upload-view, .empty-upload-view, .studio-empty-card, #sp_dropzone, #mg_heroUploadSection, #pn_upload-screen, #peEmptyState, #ieEmptyState, #bw_uploadView, #bgr_uploadView, #col_uploadView, #pp_uploadView, #emptyUploadView")) {
+      return false;
     }
 
-    // 2. Navigation Dropdown Items & Header Tool Tabs & Editor Tool Buttons
-    const btn = el.closest(".nav-dd-item, .tool-tab, .ed-tool-btn, .ed-btn, .tb-btn, .v-btn, .toolbar-btn, .icon-btn, .v-icon-btn");
+    // Check active tool container for un-loaded state classes or visible upload view
+    const viewMap = {
+      pdf: "#batchAppShell",
+      img: "#batchAppShell",
+      img2pdf: "#batchAppShell",
+      pdf2img: "#batchAppShell",
+      mergepdfimg: "#mergePdfImgView",
+      splitpdf: "#splitPdfView",
+      pagenum: "#pageNumberView",
+      ocr: "#ocrWorkspaceView",
+      editStudio: window.studioCurrentMedia === "img" ? "#imgEditorView" : "#pdfEditorView",
+      bw: "#bwToolView",
+      bgremove: "#bgRemoveToolView",
+      collage: "#collageToolView",
+      passport: "#passportToolView",
+      indexmaker: "#indexMakerView",
+      watermark: "#watermarkView",
+      sign: "#view-sign",
+      rotate: "#view-rotate",
+      crop: "#view-crop",
+      organize: "#view-organize",
+      security: "#view-security",
+      headerfooter: "#view-headerfooter",
+      forms: "#view-forms"
+    };
+    const sel = viewMap[activeTool];
+    if (sel) {
+      const container = document.querySelector(sel);
+      if (!container) return false;
+      if (container.classList.contains("studio-no-file") || container.classList.contains("no-file-loaded")) return false;
+      const uploadScreen = container.querySelector(".upload-view, #sp_dropzone, #mg_heroUploadSection, #pn_upload-screen, #bw_uploadView, #bgr_uploadView, #col_uploadView, #pp_uploadView, #emptyUploadView");
+      if (uploadScreen && !uploadScreen.classList.contains("hidden") && uploadScreen.offsetParent !== null) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function resolveTipData(el) {
+    if (!el || !el.closest) return null;
+
+    // Strictly suppress hover tooltips on the Home page and before a file is selected
+    if (!isToolWorkspaceFileLoaded(el)) return null;
+
+    // Only show hover tooltips for active workspace action/tool buttons
+    const btn = el.closest(".ed-tool-btn, .ed-btn, .tb-btn, .v-btn, .toolbar-btn, .icon-btn, .v-icon-btn, .card-icon-btn");
     if (btn) {
-      const rawText = (btn.getAttribute("data-tip-title") || btn.textContent || btn.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim();
+      const rawText = (btn.getAttribute("data-tip-title") || btn.textContent || btn.getAttribute("aria-label") || btn.getAttribute("data-fm-orig-title") || btn.getAttribute("title") || "").replace(/\s+/g, " ").trim();
       const lower = rawText.toLowerCase();
       let desc = btn.getAttribute("data-tip-desc") || TOOL_TIPS[lower] || "";
       if (!desc) {
@@ -47413,6 +49405,143 @@ window.wmkOnTabActivated = () => {
   window.addEventListener("resize", hideTip, true);
 })();
 </script>
+
+<style id="fmDarkModeIconFixStyle">
+  /* Comprehensive Dark Mode Icon & Control Visibility (excludes printable paper/card previews) */
+  html[data-theme="dark"] .app-header svg,
+  html[data-theme="dark"] .nav-dd-item svg,
+  html[data-theme="dark"] .dropdown-item svg,
+  html[data-theme="dark"] .tool-tab svg,
+  html[data-theme="dark"] .three-dots-btn svg,
+  html[data-theme="dark"] .at-filter-btn svg,
+  html[data-theme="dark"] .at-subcat-pill svg,
+  html[data-theme="dark"] .all-tools-search-wrap svg,
+  html[data-theme="dark"] .hub-card-cta,
+  html[data-theme="dark"] .hub-fav-btn:not(.is-fav),
+  html[data-theme="dark"] .hub-fav-btn:not(.is-fav) svg,
+  html[data-theme="dark"] .fm-paste-btn svg,
+  html[data-theme="dark"] .modal-close svg,
+  html[data-theme="dark"] .modal-close-btn,
+  html[data-theme="dark"] .modal-close-btn svg,
+  html[data-theme="dark"] .validation-close,
+  html[data-theme="dark"] .validation-close svg,
+  html[data-theme="dark"] .ed-tool-btn svg,
+  html[data-theme="dark"] .ed-btn svg,
+  html[data-theme="dark"] .upload-hint svg,
+  html[data-theme="dark"] .privacy-note svg,
+  html[data-theme="dark"] .grid-hint-pill svg,
+  html[data-theme="dark"] .file-summary svg,
+  html[data-theme="dark"] #splitPdfView .toolbar-btn.neutral,
+  html[data-theme="dark"] #splitPdfView .toolbar-btn.neutral svg,
+  html[data-theme="dark"] #splitPdfView .card-icon-btn,
+  html[data-theme="dark"] #splitPdfView .card-icon-btn svg,
+  html[data-theme="dark"] #splitPdfView .mode-pill-btn:not(.active),
+  html[data-theme="dark"] #splitPdfView .mode-pill-btn:not(.active) svg,
+  html[data-theme="dark"] #splitPdfView .cut-btn,
+  html[data-theme="dark"] #splitPdfView .cut-btn svg,
+  html[data-theme="dark"] #mergePdfImgView .toolbar-btn:not(.primary):not(.danger),
+  html[data-theme="dark"] #mergePdfImgView .toolbar-btn:not(.primary):not(.danger) svg,
+  html[data-theme="dark"] #mergePdfImgView .card-icon-btn,
+  html[data-theme="dark"] #mergePdfImgView .card-icon-btn svg,
+  html[data-theme="dark"] #pageNumberView .toolbar-btn:not(.primary):not(.danger),
+  html[data-theme="dark"] #pageNumberView .toolbar-btn:not(.primary):not(.danger) svg,
+  html[data-theme="dark"] #bwToolView .toolbar-btn:not(.primary):not(.danger),
+  html[data-theme="dark"] #bwToolView .toolbar-btn:not(.primary):not(.danger) svg,
+  html[data-theme="dark"] #bgRemoveToolView .toolbar-btn:not(.primary):not(.danger),
+  html[data-theme="dark"] #bgRemoveToolView .toolbar-btn:not(.primary):not(.danger) svg,
+  html[data-theme="dark"] #collageToolView .toolbar-btn:not(.primary):not(.danger),
+  html[data-theme="dark"] #collageToolView .toolbar-btn:not(.primary):not(.danger) svg,
+  html[data-theme="dark"] #passportToolView .toolbar-btn:not(.primary):not(.danger),
+  html[data-theme="dark"] #passportToolView .toolbar-btn:not(.primary):not(.danger) svg,
+  html[data-theme="dark"] #indexMakerView .tb-btn:not(.tb-btn-primary),
+  html[data-theme="dark"] #indexMakerView .tb-btn:not(.tb-btn-primary) svg,
+  html[data-theme="dark"] #indexMakerView .icon-btn,
+  html[data-theme="dark"] #indexMakerView .icon-btn svg,
+  html[data-theme="dark"] #indexMakerView .v-btn,
+  html[data-theme="dark"] #indexMakerView .v-btn svg,
+  html[data-theme="dark"] #indexMakerView .v-icon-btn,
+  html[data-theme="dark"] #indexMakerView .v-icon-btn svg,
+  html[data-theme="dark"] #watermarkView .tb-btn:not(.tb-btn-primary),
+  html[data-theme="dark"] #watermarkView .tb-btn:not(.tb-btn-primary) svg,
+  html[data-theme="dark"] #watermarkView .icon-btn,
+  html[data-theme="dark"] #watermarkView .icon-btn svg,
+  html[data-theme="dark"] #watermarkView .v-btn,
+  html[data-theme="dark"] #watermarkView .v-btn svg,
+  html[data-theme="dark"] #watermarkView .v-icon-btn,
+  html[data-theme="dark"] #watermarkView .v-icon-btn svg,
+  html[data-theme="dark"] #fm8SuiteRoot .btn-sm:not(.primary):not(.danger) svg,
+  html[data-theme="dark"] #fm8SuiteRoot .id-quick-drop-zone svg,
+  html[data-theme="dark"] #idCardGenView .btn-sm:not(.primary):not(.success):not(.danger) svg,
+  html[data-theme="dark"] #resumeBuilderView .nav-tab:not(.active) svg,
+  html[data-theme="dark"] #resumeBuilderView .btn:not(.btn-primary):not(.btn-success):not(.btn-danger) svg {
+    color: #E2E8F0 !important;
+  }
+  /* Crisp button surfaces in dark mode where hardcoded white remained */
+  html[data-theme="dark"] #splitPdfView .toolbar-btn.neutral,
+  html[data-theme="dark"] #splitPdfView .card-icon-btn,
+  html[data-theme="dark"] #splitPdfView .modal-close-btn,
+  html[data-theme="dark"] #splitPdfView .cut-btn,
+  html[data-theme="dark"] #splitPdfView .mode-pill-btn:not(.active),
+  html[data-theme="dark"] #mergePdfImgView .toolbar-btn:not(.primary):not(.danger),
+  html[data-theme="dark"] #mergePdfImgView .card-icon-btn,
+  html[data-theme="dark"] #mergePdfImgView .modal-close-btn,
+  html[data-theme="dark"] #bwToolView .toolbar-btn:not(.primary):not(.danger),
+  html[data-theme="dark"] #bgRemoveToolView .toolbar-btn:not(.primary):not(.danger),
+  html[data-theme="dark"] #collageToolView .toolbar-btn:not(.primary):not(.danger),
+  html[data-theme="dark"] #passportToolView .toolbar-btn:not(.primary):not(.danger),
+  html[data-theme="dark"] #indexMakerView .icon-btn,
+  html[data-theme="dark"] #indexMakerView .v-btn,
+  html[data-theme="dark"] #indexMakerView .v-icon-btn,
+  html[data-theme="dark"] #watermarkView .icon-btn,
+  html[data-theme="dark"] #watermarkView .v-btn,
+  html[data-theme="dark"] #watermarkView .v-icon-btn {
+    background: #1E293B !important;
+    border-color: #334155 !important;
+    color: #E2E8F0 !important;
+  }
+  /* Active / Primary / Danger / Success icon states stay high-contrast */
+  html[data-theme="dark"] #splitPdfView .mode-pill-btn.active,
+  html[data-theme="dark"] #splitPdfView .mode-pill-btn.active svg,
+  html[data-theme="dark"] #resumeBuilderView .nav-tab.active svg,
+  html[data-theme="dark"] .tool-tab.active svg {
+    color: #93C5FD !important;
+  }
+  html[data-theme="dark"] #splitPdfView .card-icon-btn.del,
+  html[data-theme="dark"] #splitPdfView .card-icon-btn.del svg,
+  html[data-theme="dark"] #splitPdfView .toolbar-btn.danger,
+  html[data-theme="dark"] #splitPdfView .toolbar-btn.danger svg,
+  html[data-theme="dark"] #mergePdfImgView .card-icon-btn.del,
+  html[data-theme="dark"] #mergePdfImgView .card-icon-btn.del svg,
+  html[data-theme="dark"] #resumeBuilderView .btn-reset,
+  html[data-theme="dark"] #resumeBuilderView .btn-danger {
+    color: #FCA5A5 !important;
+  }
+  html[data-theme="dark"] #fm8SuiteRoot .btn-sm.primary svg,
+  html[data-theme="dark"] .primary-action-btn svg,
+  html[data-theme="dark"] .select-button svg,
+  html[data-theme="dark"] #resumeBuilderView .btn-primary svg,
+  html[data-theme="dark"] #resumeBuilderView .btn-success svg {
+    color: #FFFFFF !important;
+  }
+  html[data-theme="dark"] .hub-fav-btn.is-fav,
+  html[data-theme="dark"] .hub-fav-btn.is-fav svg {
+    color: #FB7185 !important;
+  }
+  /* Never alter printable document / card colors inside dark mode */
+  html[data-theme="dark"] #rb_resume-sheet svg,
+  html[data-theme="dark"] .idg-card svg {
+    color: inherit !important;
+  }
+  /* Ensure theme toggle sun/moon retain their distinct accent hues */
+  html[data-theme="dark"] .theme-toggle-sun,
+  html[data-theme="dark"] .theme-toggle-sun svg {
+    color: #94A3B8 !important;
+  }
+  html[data-theme="dark"] .theme-toggle-moon,
+  html[data-theme="dark"] .theme-toggle-moon svg {
+    color: #FFFFFF !important;
+  }
+</style>
 
 </body>
 </html>
